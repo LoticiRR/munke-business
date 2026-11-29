@@ -1,16 +1,26 @@
-2.13.0: Horror effects
+2.14.0: Show kit for ghost hunts, gaming series and commentary
 
-Ten new effects in the Effects tab (Edit a video, Effects), made for horror and horror-comedy shorts:
+19 add-ons made for the Munke-Boys style of videos. The graphics live in a new Show kit tab; the tools sit in the tabs where you'd look for them.
 
-- New: Possession glitch. The picture convulses: it jerks and shakes, the colors tear apart, it flashes and stutters.
-- New: Demon voice. Select words in What's said (or start from the playhead) and the voice drops deep, doubled by a second voice, with a cold echo. Hear it in the live preview.
-- New: Glowing symbol. A pentagram, seal, eye, spiral or upside-down cross, or draw your own or import a picture. It pulses and flickers and can follow something you box (the vape, a calling card, a wall).
-- New: Vein crawl. Dark veins spread across the face and neck, following the face through the shot (or out from something you box).
-- New: Smoke trail. A breath of smoke leaves a mouth and curls its way to someone else, then wraps round them.
-- New: Red mist death. The possession leaves the body as red mist and specks that rise and drift away.
-- New: Name cards. The picture freezes, washes over in a color and the name slams in ("PJ, THE BEST FRIEND"). Slam, tape and stamp styles.
-- New: VHS tape look for a "previously on": soft, bleeding color, scan lines, a rolling tracking band, and a camcorder date stamp.
-- New: Fight hits. Finds the punches by their sound and puts a white flash, a hard shake and a punch sound on each one.
-- New: Retro PSA kit. 80s title cards (chrome sunset, starburst, neon), cheesy wipes (star, heart, clock, blinds, box, diagonal) and an 80s TV narrator voice.
-- The glitch, demon voice, VHS look and fight hits stay on the same words and frames when you trim. In DaVinci Resolve they're markers; the other effects go as their own clips.
-- Includes 2.11.2 (Review us), 2.11.0 (Effects) and 2.10.0 (Mac and Linux versions).
+Show kit tab (see-through graphics you drop on the timeline, change any time):
+- Case-file location intro: case number, place, date, facts, a map pin and an UNSOLVED stamp.
+- "munke presents" series card and a "Previously on" banner.
+- Challenge HUD: a run timer that follows the footage clock, the day, and death/reset counters you +1 at the playhead (or at every game moment found).
+- Tier list board: items drop into S to F as you rank them, at the times you say "S tier" in the video.
+- VS card with a lightning slash, and a team scoreboard.
+- Commentary marks (circles and arrows), news broadcast kit (LIVE badge, breaking lower third, ticker), explainer chapter cards, "Did you know?" pop-ups and source lines.
+- Spirit box captions: red serif words with a "how clear" meter, one at each kept EVP.
+- Ghost hunt map: rooms, the path you walked and where the evidence happened.
+- Rage meter that climbs with how loud you get, and a "Full video on the channel" end card with a pinned comment to copy.
+
+Tools in the other tabs:
+- EVP: Evidence replay (plays it again slower and zoomed in, louder, with a REPLAY stamp and a circle).
+- Boost: Freeze and draw, Killcam (slow-mo replay with a color split and a hit sound), Jump scare builder (quiet build, drone, hard cut, sting and boom, punch-in and shake), Rage meter, Slow zoom.
+- Plan: "Previously on" recap from an earlier day's project.
+- Look: Night-cam auto look (finds dark and night-vision shots, brightens them and cleans up the noise).
+- Multicam: Reaction cam (switches to whoever is loudest, holding each camera at least 2 seconds).
+- Export: Thumbnail maker with A and B versions to test in YouTube Studio.
+- Projects page: Top 10 of the week (a countdown edit from your recent projects).
+- YouTube pack hashtags now match the topic (ghost hunt, zombies, tier list and so on) instead of the same tags on every video.
+
+Includes 2.13.0 (horror effects) and 2.12.0.
