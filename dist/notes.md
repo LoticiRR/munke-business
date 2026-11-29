@@ -1,7 +1,5 @@
-2.0.1: fixes
+2.0.2: one player for watching your edit
 
-- Live preview no longer stalls or skips at cuts: the next shot is loaded in the background and swapped in, instead of seeking the footage at every cut. Shots that carry straight on don't seek at all.
-- Heavy footage (long, over 1080p, or MKV/MOV) gets small preview copies made in the background the first time you play it, so the preview stays smooth. Renders still use your originals.
-- Quick draft now shows its progress and a Cancel button right in the viewer, and the button says "Making draft…" while it works.
-- Fixed "Couldn't reach Munke Business" when pressing Check now in Updates, and when saving some settings (like vertical framing defaults and keyboard shortcuts).
-- Any unexpected error now shows a readable message (and is written to Documents\StyleCut\errors.log) instead of looking like the app went away.
+- Clicking a shot on the timeline now puts the viewer on that shot (paused). Press Space or Play and it carries on through the whole edit, not just that one clip.
+- The small one-shot player in the Shot tab is gone in the editor (it played just that clip and stopped). Raw clip and Styled preview still show there when you ask for them.
+- The Quick draft player says when you've changed the edit since the draft, with a button to play the edit as it is now. There's also "Play live from the selected shot".
