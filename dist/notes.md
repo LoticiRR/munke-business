@@ -1,4 +1,4 @@
-2.7.2: Post to TikTok
+2.7.3: About and credit
 
-- **Post to TikTok** button in the Post it card: makes a TikTok-ready copy of your video (1080×1920, H.264/AAC), opens TikTok's upload page in your browser, shows the file in a folder so you can drag it in, and copies the caption with hashtags.
-- Landscape edits can be fit whole with blurred edges, or cropped to fill the screen.
+- **About** button in the header: version, who made Munke Business, and links to how it was made.
+- The Post it card can add a small "Edited with Munke Business" credit to your YouTube description and TikTok caption. It's on by default; untick it to leave it off.
