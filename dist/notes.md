@@ -1,6 +1,14 @@
-## 2.4.2: Feedback sends with one click
+## 2.5.0: Quick start and crash reports
 
-- **Send** in the Feedback box now delivers the report to support@loticdigital.tech straight away: what happened, when, where in the app, the screenshots and the error log. You don't need an email app or any attachments.
-- Only what's on the form is sent, never your videos or projects. It goes through FormSubmit, a free form-to-email service.
-- If sending fails (for example, when you're offline), the report is saved and the box shows **Open in Gmail** and **Open email app** instead, with clear steps.
-- Fixed: after you pressed the button, the feedback box could go blank instead of showing the next steps.
+**⚡ Quick start**
+- New users get a finished edit in about a minute. Say what's in the video (Gaming, Ghost hunt or Short film) and whether you want a YouTube video or a 1-minute vertical Short, then pick one video.
+- Munke Business finds the best moments, adds captions and meme pops at the 3 best reactions, and starts playing the edit. A short tip explains where everything is.
+- The Quick start card shows until you make your first project. The ⚡ Quick start button in the header brings it back any time.
+
+**Crash reports**
+- When something fails that you didn't cause, a small prompt asks: "Something went wrong while rendering. Send a report?"
+- **Send report** sends the error details and your app version to support in one click, never your videos. **Add details…** opens the Feedback box already filled in so you can add screenshots.
+- Tick "Don't ask" to turn the prompt off.
+
+**Also**
+- The smooth-preview setting now always moves to the Look tab, even when it appears after the editor opens.
