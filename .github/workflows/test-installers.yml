@@ -1,20 +1,64 @@
 name: Test Mac and Linux installers
 # Installs the Mac and Linux downloads in dist/ on clean machines, starts the app and renders a short test video.
 # Runs on every pull request that changes dist/, so a release is checked before it is merged.
+#
+# Quick or full: the "scope" job compares the new build with the current release.
+#  - Quick (about 2 minutes): only Debian 12 (what a Chromebook runs) installs the app and renders a test video.
+#    Used when the change is small and touches nothing that setup depends on (a text, link or UI fix).
+#  - Full (all five machines): when setup, packaging or dependencies changed, more than 8 app files changed,
+#    the PR has the label full-tests, or the comparison can't be made. Run it by hand any time with "Run workflow".
 on:
   pull_request:
     paths: ["dist/**", ".github/workflows/test-installers.yml"]
+    types: [opened, synchronize, reopened, labeled]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  scope:
+    name: Quick or full test
+    runs-on: ubuntu-latest
+    outputs:
+      full: ${{ steps.s.outputs.full }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'full-tests') }}
+        run: |
+          set -u
+          full() { echo "Full test: $1"; echo "full=true" >> "$GITHUB_OUTPUT"; exit 0; }
+          [ "$FORCE" = "true" ] && full "asked for"
+          VER=$(tr -d ' \r\n' < dist/VERSION)
+          OLD=$(gh api repos/${{ github.repository }}/releases/latest --jq .tag_name 2>/dev/null | sed 's/^v//') || full "no current release"
+          [ -n "$OLD" ] || full "no current release"
+          mkdir -p /tmp/new /tmp/old
+          gh release download "v$OLD" -R ${{ github.repository }} -p "*-linux.tar.gz" -p "*-mac.zip" -D /tmp/oldd || full "couldn't download $OLD"
+          { tar -xzf "dist/MunkeBusiness-$VER-linux.tar.gz" -C /tmp/new && tar -xzf /tmp/oldd/*-linux.tar.gz -C /tmp/old &&
+            unzip -q "dist/MunkeBusiness-$VER-mac.zip" -d /tmp/new/mac && unzip -q /tmp/oldd/*-mac.zip -d /tmp/old/mac &&
+            mv /tmp/new/MunkeBusiness-$VER-linux /tmp/new/linux && mv /tmp/old/MunkeBusiness-$OLD-linux /tmp/old/linux; } || full "couldn't compare with $OLD"
+          # the Mac app folder holds the same app files as Linux: compare only its setup and launcher
+          rm -rf /tmp/new/mac/*/Contents/Resources/app /tmp/old/mac/*/Contents/Resources/app
+          # ignore the version number itself
+          for d in /tmp/new /tmp/old; do grep -rlIZ -e "$VER" -e "$OLD" $d | xargs -0 -r sed -i -e "s/$VER/X/g" -e "s/$OLD/X/g"; done
+          CH=$(cd /tmp && diff -rq old new | sed -E 's#^Files old/(.*) and new/.* differ$#\1#; s#^Only in (old|new)/?#added/removed: #')
+          echo "Changed since $OLD:"; echo "$CH"
+          [ -z "$CH" ] && { echo "full=false" >> "$GITHUB_OUTPUT"; exit 0; }
+          echo "$CH" | grep -q 'added/removed' && full "files were added or removed"
+          echo "$CH" | grep -Ev '^linux/app/stylecut/' && full "setup or packaging files changed"
+          echo "$CH" | grep -E 'requirements|desktop\.py|updates\.py|paths\.py|media\.py|render\.py|__main__|cli\.py' && full "setup, update or render code changed"
+          [ "$(echo "$CH" | wc -l)" -gt 8 ] && full "more than 8 app files changed"
+          echo "Quick test: small change, setup untouched"; echo "full=false" >> "$GITHUB_OUTPUT"
+
   linux-deb:
     name: Linux .deb on ${{ matrix.image }}
+    needs: scope
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        image: ["debian:12", "ubuntu:24.04"]   # Debian 12 is what a Chromebook's Linux runs
+        image: ${{ fromJSON(needs.scope.outputs.full == 'true' && '["debian:12", "ubuntu:24.04"]' || '["debian:12"]') }}   # Debian 12 is what a Chromebook's Linux runs
     container: ${{ matrix.image }}
     steps:
       - uses: actions/checkout@v4
@@ -38,6 +82,8 @@ jobs:
 
   linux-tar:
     name: Linux .tar.gz on Arch
+    needs: scope
+    if: needs.scope.outputs.full == 'true'
     runs-on: ubuntu-latest
     container: archlinux:latest
     steps:
@@ -62,6 +108,8 @@ jobs:
 
   mac:
     name: Mac app on ${{ matrix.os }}
+    needs: scope
+    if: needs.scope.outputs.full == 'true'
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
