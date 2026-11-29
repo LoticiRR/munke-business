@@ -1,5 +1,4 @@
-## 2.7.1: One-click YouTube upload
+2.7.2: Post to TikTok
 
-- In the **Post it** card, press **Sign in to YouTube** once. Google's sign-in opens in your browser, and Munke Business never sees your password.
-- After that, **⬆ Upload now** sends the video with its title, description, tags and thumbnail, and shows a link to it in YouTube Studio.
-- While the Munke Business Google app waits for Google's approval, uploads arrive as private: make them public in YouTube Studio. Google may also ask you to sign in again after a week.
+- **Post to TikTok** button in the Post it card: makes a TikTok-ready copy of your video (1080×1920, H.264/AAC), opens TikTok's upload page in your browser, shows the file in a folder so you can drag it in, and copies the caption with hashtags.
+- Landscape edits can be fit whole with blurred edges, or cropped to fill the screen.
