@@ -1,6 +1,5 @@
-## 2.7.0: Post it
+## 2.7.1: One-click YouTube upload
 
-- After a render there's a new **Post it** card next to the YouTube pack.
-- **YouTube:** press Open YouTube Studio. The upload page opens, your video is shown selected in a folder so you can drag it in, and the best title is already copied. Copy the description with one click. Caption files for each language are listed too.
-- **TikTok:** press Open TikTok. The upload page opens, your video is shown in a folder, and a caption with hashtags is already copied. If the edit isn't vertical, you get a reminder to make a vertical Short first.
-- One-click YouTube upload is built in. It switches on in an update once the Munke Business Google app is approved for use.
+- In the **Post it** card, press **Sign in to YouTube** once. Google's sign-in opens in your browser, and Munke Business never sees your password.
+- After that, **⬆ Upload now** sends the video with its title, description, tags and thumbnail, and shows a link to it in YouTube Studio.
+- While the Munke Business Google app waits for Google's approval, uploads arrive as private: make them public in YouTube Studio. Google may also ask you to sign in again after a week.
