@@ -1,6 +1,6 @@
-2.7.8: Step frame by frame with the arrow keys, tidier sound search
+2.7.9: Grab the exact frame from your edit
 
-- ← and → now step the viewer back or forward one frame. Ctrl+← / Ctrl+→ jump 10 frames. The video pauses, the playhead moves, and the frame readout under the viewer follows, so you can line up a cut on the exact frame and press I, O or S.
-- Selecting the previous or next shot moved to Shift+← / Shift+→.
-- Every key can still be changed: press ? (or the keyboard button) to open the shortcuts list, click an action and press the new key.
-- "Find sound effects online" is now hidden until you click "🔍 Find sounds online" on the Sound effects card. Click "Hide online search" (or ✕) to put it away. The app remembers which you chose.
+- Image editor: "Frame from the editor" opens the exact frame at the playhead on the Edit a video tab (the same frame the readout under the viewer shows), full size. "Frame from a file…" still lets you pick any video and a time.
+- Meme maker: each picture slot has a "Frame from the editor" button that drops that exact frame in as a still picture.
+- If the shot uses another camera angle or an erased (cleaned) clip, you get the picture the edit actually shows.
+- Tip: use ← / → to land on the frame you want first.
