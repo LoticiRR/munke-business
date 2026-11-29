@@ -1,0 +1,91 @@
+name: Test Mac and Linux installers
+# Installs the Mac and Linux downloads in dist/ on clean machines, starts the app and renders a short test video.
+# Runs on every pull request that changes dist/, so a release is checked before it is merged.
+on:
+  pull_request:
+    paths: ["dist/**", ".github/workflows/test-installers.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux-deb:
+    name: Linux .deb on ${{ matrix.image }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["debian:12", "ubuntu:24.04"]   # Debian 12 is what a Chromebook's Linux runs
+    container: ${{ matrix.image }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the .deb
+        run: |
+          VER=$(tr -d ' \r\n' < dist/VERSION)
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq curl "./dist/MunkeBusiness-$VER-linux.deb"
+      - name: Start the app and render a test video
+        run: |
+          export HOME=/tmp/u MB_PLAIN_BROWSER=1 BROWSER=true; mkdir -p $HOME
+          munke-business > /tmp/app.out 2>&1 &
+          for i in $(seq 30); do curl -sf http://127.0.0.1:8765/api/ping && break; sleep 2; done
+          curl -sf http://127.0.0.1:8765/api/ping | grep -q '"stylecut"'
+          curl -sf http://127.0.0.1:8765/ | grep -q "Munke"
+          ffmpeg -v error -y -f lavfi -i testsrc2=s=1280x720:r=30:d=20 -f lavfi -i sine=f=300:d=20 -shortest -c:v libx264 -c:a aac /tmp/raw.mp4
+          cd /opt/munke-business && .venv/bin/python -m stylecut edit /tmp/raw.mp4 --preset gaming_starter --out /tmp/out | tee /tmp/edit.log
+          grep -E "final encode with" /tmp/edit.log
+          test -s /tmp/out/raw_gaming_starter.mp4
+
+  linux-tar:
+    name: Linux .tar.gz on Arch
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - run: pacman -Sy --noconfirm --needed tar gzip curl
+      - uses: actions/checkout@v4
+      - name: Install with install.sh
+        run: |
+          VER=$(tr -d ' \r\n' < dist/VERSION)
+          export HOME=/tmp/u; mkdir -p $HOME /tmp/x
+          tar -xzf "dist/MunkeBusiness-$VER-linux.tar.gz" -C /tmp/x
+          bash /tmp/x/MunkeBusiness-$VER-linux/install.sh --quiet
+      - name: Start the app and render a test video
+        run: |
+          export HOME=/tmp/u MB_PLAIN_BROWSER=1 BROWSER=true
+          $HOME/.local/bin/munke-business > /tmp/app.out 2>&1 &
+          for i in $(seq 30); do curl -sf http://127.0.0.1:8765/api/ping && break; sleep 2; done
+          curl -sf http://127.0.0.1:8765/api/ping | grep -q '"stylecut"'
+          ffmpeg -v error -y -f lavfi -i testsrc2=s=1280x720:r=30:d=20 -f lavfi -i sine=f=300:d=20 -shortest -c:v libx264 -c:a aac /tmp/raw.mp4
+          cd $HOME/.local/share/munke-business/app && ../venv/bin/python -m stylecut edit /tmp/raw.mp4 --preset gaming_starter --out /tmp/out | tee /tmp/edit.log
+          test -s /tmp/out/raw_gaming_starter.mp4
+
+  mac:
+    name: Mac app on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]   # Apple Silicon and Intel
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip into Applications and run the first-time setup
+        run: |
+          VER=$(tr -d ' \r\n' < dist/VERSION)
+          mkdir -p /tmp/x ~/Applications
+          ditto -x -k "dist/MunkeBusiness-$VER-mac.zip" /tmp/x
+          mv "/tmp/x/Munke Business.app" ~/Applications/
+          MB_SKIP_SPEECH=1 MB_NO_OPEN=1 bash ~/Applications/"Munke Business.app"/Contents/Resources/setup.command
+      - name: Start the app and render a test video
+        run: |
+          export MB_PLAIN_BROWSER=1
+          ~/Applications/"Munke Business.app"/Contents/MacOS/munke-business &
+          for i in $(seq 30); do curl -sf http://127.0.0.1:8765/api/ping && break; sleep 2; done
+          curl -sf http://127.0.0.1:8765/api/ping | grep -q '"stylecut"'
+          export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+          ffmpeg -v error -y -f lavfi -i testsrc2=s=1280x720:r=30:d=20 -f lavfi -i sine=f=300:d=20 -shortest -c:v libx264 -c:a aac /tmp/raw.mp4
+          V="$HOME/Library/Application Support/MunkeBusiness/venv/bin/python"
+          cd ~/Applications/"Munke Business.app"/Contents/Resources/app && "$V" -m stylecut edit /tmp/raw.mp4 --preset gaming_starter --out /tmp/out | tee /tmp/edit.log
+          grep -E "final encode with" /tmp/edit.log
+          test -s /tmp/out/raw_gaming_starter.mp4
+      - name: App log
+        if: always()
+        run: cat ~/Documents/StyleCut/logs/app.log || true
