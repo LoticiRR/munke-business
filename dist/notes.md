@@ -1,5 +1,6 @@
-## 2.4.1: Send feedback through Gmail
+## 2.4.2: Feedback sends with one click
 
-- After you press "Get it ready to send", there's a new **Open in Gmail** button. It opens a Gmail message in your browser, already addressed to support@loticdigital.tech with the details filled in. Drag the zip from the folder that opens into it, then press Send.
-- Use it if pressing the button didn't open any email app, which is common when Windows has no email app set up.
-- The app still never sends anything by itself.
+- **Send** in the Feedback box now delivers the report to support@loticdigital.tech straight away: what happened, when, where in the app, the screenshots and the error log. You don't need an email app or any attachments.
+- Only what's on the form is sent, never your videos or projects. It goes through FormSubmit, a free form-to-email service.
+- If sending fails (for example, when you're offline), the report is saved and the box shows **Open in Gmail** and **Open email app** instead, with clear steps.
+- Fixed: after you pressed the button, the feedback box could go blank instead of showing the next steps.
