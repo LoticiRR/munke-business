@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Munke Business: auto video editor for Windows</title>
+<meta name="description" content="Munke Business learns your editing style and cuts your gaming, ghost hunt and short film footage for you. Free for Windows, runs on your PC.">
+<link rel="icon" href="img/logo.png">
+<style>
+:root{--bg:#0b0c0f;--panel:#121317;--panel2:#1a1c22;--line:rgba(255,255,255,.08);--text:#ececf1;--muted:#9097a8;--accent:#ff6a3d;--accent-hi:#ff8259;--soft:rgba(255,106,61,.14)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI Variable Text","Segoe UI",Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:rgba(11,12,15,.8);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none}
+.brand img{width:36px;height:36px}
+.brand b{color:var(--accent)}
+nav a{color:var(--muted);text-decoration:none;margin-left:22px;font-size:14.5px}
+nav a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:13px 22px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:rgba(255,255,255,.05);transition:background .15s,transform .05s}
+.btn:hover{background:rgba(255,255,255,.09)}
+.btn.primary{background:var(--accent);border-color:transparent;color:#fff;box-shadow:0 8px 28px rgba(255,106,61,.3)}
+.btn.primary:hover{background:var(--accent-hi)}
+.hero{padding:84px 0 40px;text-align:center;background:radial-gradient(60% 60% at 50% 0%,rgba(255,106,61,.16),transparent 70%)}
+.hero img.logo{width:120px;height:120px}
+.tag{color:var(--muted);font-style:italic;margin:4px 0 18px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.08;letter-spacing:-1.2px;margin:10px auto 16px;max-width:860px}
+h1 span{color:var(--accent)}
+.lead{color:var(--muted);font-size:19px;max-width:700px;margin:0 auto 30px}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.meta{color:var(--muted);font-size:13.5px;margin-top:14px}
+.shot{margin:46px auto 0;max-width:1060px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.shot img{display:block;width:100%;height:auto}
+section{padding:72px 0}
+h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.6px;margin:0 0 10px}
+.sub{color:var(--muted);margin:0 0 34px;max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card .i{font-size:24px}
+.card h3{margin:10px 0 6px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.two img{width:100%;border-radius:14px;border:1px solid var(--line)}
+@media(max-width:820px){.two{grid-template-columns:1fr}nav{display:none}}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 18px 46px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--accent-hi);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+ol.steps b{display:block}
+ol.steps span{color:var(--muted);font-size:14.5px}
+.req{display:flex;gap:26px;flex-wrap:wrap;color:var(--muted);font-size:14.5px}
+.req b{color:var(--text)}
+.dl{text-align:center;background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#notes{max-width:720px;margin:24px auto 0;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px 22px;color:var(--muted);font-size:14.5px;display:none}
+#notes h3,#notes h4{color:var(--text);margin:12px 0 4px;font-size:15px}
+#notes ul{padding-left:20px;margin:6px 0}
+footer{padding:34px 0;color:var(--muted);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#"><img src="img/logo.png" alt="">Munke <b>Business</b></a>
+  <nav><a href="#features">Features</a><a href="#how">How it works</a><a href="#download">Download</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <img class="logo" src="img/logo.png" alt="Munke Business logo">
+  <div class="tag">munke see, munke cut</div>
+  <h1>Your editing style, <span>on autopilot</span>.</h1>
+  <p class="lead">Munke Business learns how you edit from your own finished videos, then cuts your raw gaming, ghost hunt and short film footage the same way. Captions, memes and Shorts included.</p>
+  <div class="ctas"><a class="btn primary" id="dl-top" href="https://github.com/LoticiRR/munke-business/releases/latest">⬇ Download for Windows</a><a class="btn" href="#features">See what it does</a></div>
+  <div class="meta"><span class="ver">Free</span> · Windows 10 and 11 · Everything stays on your PC</div>
+  <div class="shot"><img src="img/editor.png" alt="The Munke Business editor: viewer, timeline and tools"></div>
+</div></div>
+
+<section id="features"><div class="wrap">
+  <h2>Everything in one app</h2>
+  <p class="sub">From a raw recording to a finished video, a vertical Short and a DaVinci Resolve timeline, without jumping between five programs.</p>
+  <div class="grid">
+    <div class="card"><div class="i">🧠</div><h3>Learns your style</h3><p>Show it a few videos you already edited. It learns your pacing, zooms, color, captions and music, then edits new footage to match.</p></div>
+    <div class="card"><div class="i">✂️</div><h3>Finds the best moments</h3><p>Reactions, laughs, scares, kill feeds and big plays are picked out from the sound, the picture and what's said.</p></div>
+    <div class="card"><div class="i">📱</div><h3>Shorts in one click</h3><p>Vertical framing that follows faces, phone-safe captions and hook scoring for TikTok, YouTube Shorts and Reels.</p></div>
+    <div class="card"><div class="i">💬</div><h3>Captions in 20 languages</h3><p>Animated word-by-word captions, translated on your PC, plus caption files for YouTube's language menu.</p></div>
+    <div class="card"><div class="i">😂</div><h3>Auto meme edit</h3><p>Zoom punches, sound effects and pop-up text land on the funniest and scariest moments automatically.</p></div>
+    <div class="card"><div class="i">🎙️</div><h3>AI voiceover</h3><p>21 natural voices, with whisper, demon, radio and echo effects. Made on your PC, no subscription.</p></div>
+    <div class="card"><div class="i">👻</div><h3>Built for ghost hunts</h3><p>Finds faint voices (EVPs) in the quiet parts and adds EMF meter, spirit box and evidence overlays.</p></div>
+    <div class="card"><div class="i">🎬</div><h3>A real editor too</h3><p>Multitrack timeline, live preview, color wheels and LUTs, object erase, multicam, a meme maker and a Photoshop-style image editor.</p></div>
+    <div class="card"><div class="i">🎞️</div><h3>DaVinci Resolve ready</h3><p>Every edit also exports as a Resolve timeline, so you can finish it in the pro tools you already use.</p></div>
+  </div>
+</div></section>
+
+<section id="how" style="background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap two">
+  <div>
+    <h2>Your first edit in about a minute</h2>
+    <p class="sub">Quick start does the whole thing for you the first time.</p>
+    <ol class="steps">
+      <li><b>Pick one video</b><span>Say what's in it (gaming, ghost hunt or short film) and whether you want a YouTube video or a Short.</span></li>
+      <li><b>It edits</b><span>The best moments, captions and meme pops, cut in your style.</span></li>
+      <li><b>Watch, tweak, render</b><span>Change anything on the timeline. Nothing is final until you press Approve and render.</span></li>
+    </ol>
+  </div>
+  <img src="img/first-edit.png" alt="A first edit playing in Munke Business">
+</div></section>
+
+<section><div class="wrap two">
+  <img src="img/quickstart.png" alt="Quick start screen">
+  <div>
+    <h2>Private by design</h2>
+    <p class="sub" style="margin-bottom:16px">Your footage never leaves your computer. Editing, speech recognition, translation and voices all run on your PC. Your graphics card speeds it up if you have one.</p>
+    <div class="req"><div><b>Windows</b><br>10 or 11, 64-bit</div><div><b>Memory</b><br>8 GB, 16 GB recommended</div><div><b>Graphics</b><br>NVIDIA optional, for speed</div></div>
+  </div>
+</div></section>
+
+<section class="dl" id="download"><div class="wrap">
+  <h2>Download Munke Business</h2>
+  <p class="sub" style="margin:0 auto 26px">Free. Updates itself when a new version is out.</p>
+  <a class="btn primary" id="dl-main" href="https://github.com/LoticiRR/munke-business/releases/latest">⬇ Download for Windows</a>
+  <div class="meta" id="dl-meta">Unzip it, then run the installer. Windows may ask you to confirm because the app is new: choose More info, then Run anyway.</div>
+  <div id="notes"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div>Munke Business, made by <a href="https://loticdigital.tech">Lotic Digital</a></div>
+  <div><a href="mailto:support@loticdigital.tech">support@loticdigital.tech</a></div>
+</div></footer>
+
+<script>
+// Fill in the newest version and a direct download link from GitHub releases.
+(async () => {
+  try {
+    const r = await fetch('https://api.github.com/repos/LoticiRR/munke-business/releases/latest');
+    if (!r.ok) return;
+    const rel = await r.json();
+    const asset = (rel.assets || []).find(a => /installer\.zip$/i.test(a.name)) || (rel.assets || [])[0];
+    const ver = (rel.tag_name || '').replace(/^v/, '');
+    if (asset) ['dl-top', 'dl-main'].forEach(id => { const a = document.getElementById(id); a.href = asset.browser_download_url; a.textContent = `⬇ Download ${ver} for Windows`; });
+    document.querySelectorAll('.ver').forEach(e => e.textContent = `Version ${ver} · Free`);
+    const n = document.getElementById('notes');
+    const md = (rel.body || '').replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
+    n.innerHTML = '<h3>What\'s new in ' + ver + '</h3>' + md
+      .replace(/^## (.*)$/gm, '').replace(/^\*\*(.+?)\*\*.*$/gm, '<h4>$1</h4>')
+      .replace(/^- (.*)$/gm, '<li>$1</li>').replace(/(<li>.*<\/li>\n?)+/g, m => '<ul>' + m + '</ul>')
+      .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n{2,}/g, '\n');
+    n.style.display = 'block';
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
