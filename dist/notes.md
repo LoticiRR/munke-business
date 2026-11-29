@@ -1,6 +1,5 @@
-2.7.9: Grab the exact frame from your edit
+2.7.10: Bleeps you can actually hear
 
-- Image editor: "Frame from the editor" opens the exact frame at the playhead on the Edit a video tab (the same frame the readout under the viewer shows), full size. "Frame from a file…" still lets you pick any video and a time.
-- Meme maker: each picture slot has a "Frame from the editor" button that drops that exact frame in as a still picture.
-- If the shot uses another camera angle or an erased (cleaned) clip, you get the picture the edit actually shows.
-- Tip: use ← / → to land on the frame you want first.
+- Fixed: bleeping a word did nothing in the app. The live preview, the shot player and the safety "Preview" button all played the raw clip, so the word came through. Now every player goes quiet and beeps over a bleeped word, exactly like the finished video, and the live captions star the word out.
+- New: bleep any word yourself. In the What's said box, click a word (Shift-click for several) and press "Bleep selected words". Select bleeped words and press "Remove bleep" to take it off.
+- Fixed: a bleeped word that falls under a J or L cut (sound carrying over the next or previous shot) is now bleeped in the render too.
