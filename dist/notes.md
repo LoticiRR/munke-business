@@ -1,26 +1,20 @@
-2.14.0: Show kit for ghost hunts, gaming series and commentary
+2.15.0: drag and drop everywhere, and a layout clean-up
 
-19 add-ons made for the Munke-Boys style of videos. The graphics live in a new Show kit tab; the tools sit in the tabs where you'd look for them.
+Drag and drop
+- Drop files from File Explorer onto any card with a Choose, Browse or Add button: raw footage, example videos, music, branding, Library folders, Meme maker, Image editor, Multicam angles, LUTs, styles. A dashed outline shows where it will go.
+- Drop videos, pictures or sounds straight onto the timeline: they go into the Media bin and onto the track under the pointer, at the spot you let go.
+- Files dropped anywhere else in the editor go into the Media bin. Dropping a file never opens it in the window and leaves the app any more.
+- Big videos are used where they already are (Munke Business finds them on your PC). Only files it can't find are copied into Documents\StyleCut\dropped.
+- Drag Effects, Show kit cards, gauges, title templates and sound effects onto the timeline (or onto a shot) to add them there.
+- Drag to reorder raw footage, example videos and Image editor layers.
 
-Show kit tab (see-through graphics you drop on the timeline, change any time):
-- Case-file location intro: case number, place, date, facts, a map pin and an UNSOLVED stamp.
-- "munke presents" series card and a "Previously on" banner.
-- Challenge HUD: a run timer that follows the footage clock, the day, and death/reset counters you +1 at the playhead (or at every game moment found).
-- Tier list board: items drop into S to F as you rank them, at the times you say "S tier" in the video.
-- VS card with a lightning slash, and a team scoreboard.
-- Commentary marks (circles and arrows), news broadcast kit (LIVE badge, breaking lower third, ticker), explainer chapter cards, "Did you know?" pop-ups and source lines.
-- Spirit box captions: red serif words with a "how clear" meter, one at each kept EVP.
-- Ghost hunt map: rooms, the path you walked and where the evidence happened.
-- Rage meter that climbs with how loud you get, and a "Full video on the channel" end card with a pinned comment to copy.
+Layout fixes
+- Editor side tabs wrap onto a second row on laptop screens, so Captions, Export and More are always visible.
+- The Plan tab's length row no longer runs off the panel.
+- Mixer faders show their track again.
+- Top tabs stay on one line each.
+- Text boxes all use the dark style (some were light grey).
+- Framing and Safety tabs say why they're empty instead of showing a blank panel.
+- Meme maker: removed a stray divider and evened out button sizes. Image editor menus lost a doubled arrow.
 
-Tools in the other tabs:
-- EVP: Evidence replay (plays it again slower and zoomed in, louder, with a REPLAY stamp and a circle).
-- Boost: Freeze and draw, Killcam (slow-mo replay with a color split and a hit sound), Jump scare builder (quiet build, drone, hard cut, sting and boom, punch-in and shake), Rage meter, Slow zoom.
-- Plan: "Previously on" recap from an earlier day's project.
-- Look: Night-cam auto look (finds dark and night-vision shots, brightens them and cleans up the noise).
-- Multicam: Reaction cam (switches to whoever is loudest, holding each camera at least 2 seconds).
-- Export: Thumbnail maker with A and B versions to test in YouTube Studio.
-- Projects page: Top 10 of the week (a countdown edit from your recent projects).
-- YouTube pack hashtags now match the topic (ghost hunt, zombies, tier list and so on) instead of the same tags on every video.
-
-Includes 2.13.0 (horror effects) and 2.12.0.
+Includes 2.14.1 (More menu fix), 2.14.0 (Show kit) and 2.13.0 (horror effects).
