@@ -1,7 +1,3 @@
-2.9.0: Linked tracks
+2.9.1: Your pick stays picked
 
-- Every track is linked to V1 by default (the 🔗 switch on each track name). With nothing highlighted, Split (S) cuts V1 and every clip on a linked track under the playhead.
-- When you trim, delete, move or change the speed of shots on V1, clips on linked tracks (video tracks, sound clips, sound effects and music) slide along with the footage under them, so memes and sounds stay in sync. They are only moved, never cut or deleted.
-- Highlighted clips come first: when clips are highlighted on any track, Split cuts only those and leaves everything else alone. Press Esc to clear the highlight.
-- Work on one track on its own: click 🔗 to unlink a track, and it stays unlinked until you link it again. Unlink V1 and the others, and Split works on just the tracks still linked.
-- Click a track's name to highlight every clip on it. Shift-click more names to add their tracks, then move, nudge, change volume or delete them together.
+- Fixed: moving the playhead (dragging it, clicking the ruler, or stepping frames with the arrow keys) no longer drops a clip you picked on V2 or any other track, or a group of highlighted clips. They stay highlighted, so you can move the playhead and then split or change them. With nothing picked, the shot under the playhead is still selected as before.
