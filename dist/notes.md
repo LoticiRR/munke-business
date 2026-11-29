@@ -1,3 +1,3 @@
-2.0.3: fix
+2.0.4: fix
 
-- Live preview picture could freeze while the sound kept playing (after pausing and playing quickly, or right after a cut that had to load the footage). The picture now always keeps up with the sound.
+- Update checks and one-time model downloads now work on PCs where antivirus web protection or a network filter sits in front of HTTPS ("CERTIFICATE_VERIFY_FAILED"). The app now also trusts the Windows certificate store, and falls back to Windows' own curl if needed.
