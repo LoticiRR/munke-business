@@ -1,6 +1,6 @@
 name: Publish release
 # When a new installer lands in dist/, publish it as a GitHub release.
-# The app's update checker reads the newest release.
+# The app's update checker reads the newest release (each computer picks its own file by name).
 on:
   push:
     branches: [main]
@@ -21,9 +21,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VER: ${{ steps.v.outputs.ver }}
         run: |
+          files="dist/MunkeBusiness-Setup-$VER-installer.zip"
+          for f in "dist/MunkeBusiness-$VER-mac.zip" "dist/MunkeBusiness-$VER-linux.deb" "dist/MunkeBusiness-$VER-linux.tar.gz"; do
+            [ -f "$f" ] && files="$files $f"
+          done
           if gh release view "v$VER" >/dev/null 2>&1; then
-            gh release upload "v$VER" "dist/MunkeBusiness-Setup-$VER-installer.zip" --clobber
+            gh release upload "v$VER" $files --clobber
           else
-            gh release create "v$VER" "dist/MunkeBusiness-Setup-$VER-installer.zip" \
+            gh release create "v$VER" $files \
               --title "Munke Business $VER" --notes-file dist/notes.md --latest
           fi
