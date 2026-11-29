@@ -1,8 +1,10 @@
-What's new in 1.11.0
+What's new in 2.0.0: a real multitrack editor
 
-- Welcome tour the first time you open the app, plus a short tour of the editor (replay any time with "? Tour").
-- Crash recovery: if the app closes before an edit is saved, it offers to bring your changes back.
-- Renders that stop when the app closes (or the PC restarts) come back with a Resume button, and pick up from the shots already made instead of starting over.
-- Update checker: the app looks here once a day and offers new versions with one click.
-
-Also included from 1.10.0: built-in sound effects library, auto sound effects on big moments, FX lane, and 8 animated title templates.
+- Media bin (new Media tab): your footage, music, Library B-roll, memes, sound effects, things you made in the app, and the built-in sounds, with thumbnails, search and filters. "+ Add files" puts any video, picture or sound in the bin.
+- Preview anything in the bin, pick just the part you want (Start here / End here), then drag it onto the timeline:
+  - onto the main track (V1) to insert it into the edit (the shot under it splits),
+  - onto V2 and up to put it on top (picture-in-picture, pictures, cutouts),
+  - onto A2 and up as a sound clip.
+- Sound tracks A2 and up: drag to move, drag the edges to trim, volume and fade in/out per clip. They play in the live preview, render into the video, and go to DaVinci Resolve on their own audio lanes.
+- Track switches on every track: hide (V tracks), mute (A tracks) and lock.
+- Tabs fit on one row.
