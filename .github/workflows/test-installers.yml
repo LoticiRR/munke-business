@@ -31,6 +31,7 @@ jobs:
           curl -sf http://127.0.0.1:8765/api/ping | grep -q '"stylecut"'
           curl -sf http://127.0.0.1:8765/ | grep -q "Munke"
           ffmpeg -v error -y -f lavfi -i testsrc2=s=1280x720:r=30:d=20 -f lavfi -i sine=f=300:d=20 -shortest -c:v libx264 -c:a aac /tmp/raw.mp4
+          /opt/munke-business/.venv/bin/python -c "import cv2; assert hasattr(cv2, 'CascadeClassifier'), cv2.__version__; print('OpenCV', cv2.__version__)"
           cd /opt/munke-business && .venv/bin/python -m stylecut edit /tmp/raw.mp4 --preset gaming_starter --out /tmp/out | tee /tmp/edit.log
           grep -E "final encode with" /tmp/edit.log
           test -s /tmp/out/raw_gaming_starter.mp4
@@ -55,6 +56,7 @@ jobs:
           for i in $(seq 30); do curl -sf http://127.0.0.1:8765/api/ping && break; sleep 2; done
           curl -sf http://127.0.0.1:8765/api/ping | grep -q '"stylecut"'
           ffmpeg -v error -y -f lavfi -i testsrc2=s=1280x720:r=30:d=20 -f lavfi -i sine=f=300:d=20 -shortest -c:v libx264 -c:a aac /tmp/raw.mp4
+          $HOME/.local/share/munke-business/venv/bin/python -c "import cv2; assert hasattr(cv2, 'CascadeClassifier'), cv2.__version__; print('OpenCV', cv2.__version__)"
           cd $HOME/.local/share/munke-business/app && ../venv/bin/python -m stylecut edit /tmp/raw.mp4 --preset gaming_starter --out /tmp/out | tee /tmp/edit.log
           test -s /tmp/out/raw_gaming_starter.mp4
 
@@ -68,6 +70,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip into Applications and run the first-time setup
+        timeout-minutes: 15
         run: |
           VER=$(tr -d ' \r\n' < dist/VERSION)
           mkdir -p /tmp/x ~/Applications
@@ -83,6 +86,7 @@ jobs:
           export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
           ffmpeg -v error -y -f lavfi -i testsrc2=s=1280x720:r=30:d=20 -f lavfi -i sine=f=300:d=20 -shortest -c:v libx264 -c:a aac /tmp/raw.mp4
           V="$HOME/Library/Application Support/MunkeBusiness/venv/bin/python"
+          "$V" -c "import cv2; assert hasattr(cv2, 'CascadeClassifier'), cv2.__version__; print('OpenCV', cv2.__version__)"
           cd ~/Applications/"Munke Business.app"/Contents/Resources/app && "$V" -m stylecut edit /tmp/raw.mp4 --preset gaming_starter --out /tmp/out | tee /tmp/edit.log
           grep -E "final encode with" /tmp/edit.log
           test -s /tmp/out/raw_gaming_starter.mp4
