@@ -1,6 +1,10 @@
-2.15.2: sound clips work like video clips
+2.15.3: black eyes, glowing eyes and vein crawl stay on the face
 
-- Delete sound clips the same way as video clips: click one on the timeline and press Delete (or Backspace, or the trash button in the toolbar). Works for sound clips on A2 and up, sound effects, music and clips on the video tracks too. Ctrl+Z puts it back. Clicking a sound clip no longer leaves a shot selected, so Delete never takes the wrong thing.
-- New: "Sync to video" on a sound clip (Media panel, after you click the clip). It listens to the sound and your footage and lines them up, the same way Multicam lines up cameras. Good for a separate mic or a phone recording. The clip is cut into one piece under each shot so it follows your cuts. Ctrl+Z undoes it.
-- Louder than 100%: video clips, sound clips and video-track clips can now go up to +20 dB, and you hear the boost in the live preview too (before, the preview stopped at 100%).
-- Sound changes stay on the clips you pick: select one or several shots (Shift or Ctrl click) and the Sound section changes only those. New −3 / +3 / +6 dB and "Back to normal" buttons keep each clip's own level, and a new Effect menu (Clean up voice, Phone call, Old radio, Deep voice, Squeaky voice, Echo, Big room) goes on just those clips, heard in Quick draft and the render.
+- Real face tracking: the app now finds 478 points on the face (eyelids, irises, cheeks, jaw) on every frame of the shot, not just the two eye spots it guessed before. It all runs on your PC; the face model comes with the app, nothing is downloaded or sent anywhere.
+- No more lag: the effect no longer trails behind when a head moves, tilts or turns. The smoothing now works forwards and backwards in time, so it calms the shake without adding any delay, and frame times are read exactly (they were a frame out before). If the face is lost for a moment (a blur, a hand), it keeps following for up to a third of a second.
+- Black eyes follow the shape of the eyelids, so they blink when the person blinks, with a darker sunken socket and a softer shine. "Iris only" sits on the real iris.
+- Vein crawl is pinned to the skin: the veins turn, tilt and squash with the face instead of floating over it, stay inside the face and off the eyes and mouth, and grow as thin, branching, tapering veins with a bruised edge and a slow pulse.
+- Glowing eyes come from the pupils and dim when the eyes close.
+- Live preview: effect clips stay locked to the picture while playing (before they could drift up to a third of a second behind).
+- Effect clips are encoded at a higher quality, so the edges are cleaner.
+- Make the effect again (press its button again) on clips made with an older version to get the new tracking.
