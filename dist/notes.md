@@ -1,20 +1,8 @@
-2.15.0: drag and drop everywhere, and a layout clean-up
+2.15.1: multicam sound, no more echo
 
-Drag and drop
-- Drop files from File Explorer onto any card with a Choose, Browse or Add button: raw footage, example videos, music, branding, Library folders, Meme maker, Image editor, Multicam angles, LUTs, styles. A dashed outline shows where it will go.
-- Drop videos, pictures or sounds straight onto the timeline: they go into the Media bin and onto the track under the pointer, at the spot you let go.
-- Files dropped anywhere else in the editor go into the Media bin. Dropping a file never opens it in the window and leaves the app any more.
-- Big videos are used where they already are (Munke Business finds them on your PC). Only files it can't find are copied into Documents\StyleCut\dropped.
-- Drag Effects, Show kit cards, gauges, title templates and sound effects onto the timeline (or onto a shot) to add them there.
-- Drag to reorder raw footage, example videos and Image editor layers.
+- Fixed: in the live preview, the extra cameras in the Multicam tab played their own sound on top of the main clip, which sounded like an echo. They're silent again.
+- New: pick which camera's mic you hear. Each camera in the Multicam tab has a "Muted · use its sound" button. Click it and that camera's sound is used for the whole clip (lined up the same way as its picture), and the main clip's sound is muted. Only one mic ever plays. Click "Muted · use its sound" on Main to go back.
+- Works in the live preview, the shot preview, the final render and the DaVinci Resolve export. Where the chosen camera wasn't rolling, the main clip's sound fills in.
+- New: if a camera's video was also dropped onto a video track with its sound on (a second copy of the same audio), the Multicam tab warns you and a "Mute it" button turns that sound off.
 
-Layout fixes
-- Editor side tabs wrap onto a second row on laptop screens, so Captions, Export and More are always visible.
-- The Plan tab's length row no longer runs off the panel.
-- Mixer faders show their track again.
-- Top tabs stay on one line each.
-- Text boxes all use the dark style (some were light grey).
-- Framing and Safety tabs say why they're empty instead of showing a blank panel.
-- Meme maker: removed a stray divider and evened out button sizes. Image editor menus lost a doubled arrow.
-
-Includes 2.14.1 (More menu fix), 2.14.0 (Show kit) and 2.13.0 (horror effects).
+Includes 2.15.0 (drag and drop everywhere).
