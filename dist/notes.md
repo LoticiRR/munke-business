@@ -1,3 +1,9 @@
+2.18.3: the playhead snaps to clip edges
+
+- Drag the yellow playhead (or click or drag along the time ruler) close to the start or end of a clip and it snaps right onto that edge. It works for your footage shots, video and title overlays, memes and B-roll, audio clips, music and sound effects. "Close" is a few pixels at the zoom you're using, so zoom in to land between edges.
+- The playhead glows and the time tip names what it snapped to, like "start of audio clip".
+- It uses the same 🧲 Snap button (Shift+N) as clips snapping to the playhead. Hold Alt while you drag to move the playhead freely for one drag. The arrow keys still step one frame at a time without snapping.
+
 2.18.2: titles show up right away, and Meltdown glitches play in the preview
 
 - Fixed: adding a title (or a picture or video overlay) showed nothing in the preview. It was placed right at the playhead, where its "Pop" entrance starts at 0% opacity, and the start could round to a frame after the playhead. Now it starts on the playhead, and while it's selected and the preview is paused you see it in full so you can edit it. When you play, it still pops in and fades out as before.
