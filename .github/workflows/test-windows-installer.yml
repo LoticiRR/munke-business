@@ -1,0 +1,112 @@
+name: Test Windows installer
+# Checks the Windows Setup in dist/ on real Windows machines (added in 2.16.2, after a new user's
+# Setup stopped with "...\Python%V\python.exe"" was unexpected at this time").
+#  - "Find Python" runs install.bat's Python search the way Setup runs it (32-bit cmd) and in 64-bit cmd,
+#    with no Python, with only the Microsoft Store shortcut, and with Python under a user folder that has
+#    a space and brackets in its name.
+#  - "Full install" runs the real Setup silently on a machine with Python hidden, into a folder with a
+#    space and brackets, so it has to install Python itself, then checks the app's packages load.
+on:
+  pull_request:
+    paths: ["dist/**", ".github/workflows/test-windows-installer.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  find-python:
+    name: Find Python on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack install.bat from Setup
+        shell: pwsh
+        run: |
+          $ver = (Get-Content dist/VERSION).Trim()
+          Expand-Archive "dist/MunkeBusiness-Setup-$ver-installer.zip" -DestinationPath setup
+          & 7z x -y -osetup\x "setup\MunkeBusiness-Setup-$ver.exe" install.bat | Out-Null
+          if (!(Test-Path setup\x\install.bat)) { throw "install.bat not found in Setup" }
+      - name: Show the old bug (2.16.0 install.bat, 32-bit cmd, no Python)
+        shell: pwsh
+        timeout-minutes: 3
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v2.16.0 -R ${{ github.repository }} -p "MunkeBusiness-Setup-2.16.0-installer.zip" -D old
+          Expand-Archive old\*.zip -DestinationPath old
+          & 7z x -y -oold\x (Get-ChildItem old\*.exe).FullName install.bat | Out-Null
+          foreach ($p in "$env:WINDIR\py.exe", "$env:WINDIR\pyw.exe") { if (Test-Path $p) { Rename-Item $p "$p.hidden" } }
+          $env:PATH = "$env:WINDIR\System32;$env:WINDIR"
+          $env:LOCALAPPDATA = "$env:RUNNER_TEMP\empty"
+          $out = & "$env:WINDIR\SysWOW64\cmd.exe" /c (Resolve-Path old\x\install.bat).Path /findpy 2>&1 | Out-String
+          Write-Host $out
+          if ($out -match 'unexpected at this time') { Write-Host "Reproduced the 2.16.0 bug" } else { Write-Host "::warning::2.16.0 bug not reproduced here" }
+      - name: Run the scenarios
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $bat = (Resolve-Path setup\x\install.bat).Path
+          # hide every Python on this machine: a short PATH and no py launcher
+          $base = "$env:WINDIR\System32;$env:WINDIR;$env:WINDIR\System32\WindowsPowerShell\v1.0"
+          $home2 = 'C:\Users\Luke M (test)'
+          $fake = "$home2\AppData\Local"
+          New-Item -ItemType Directory -Force "$fake\Temp", "$home2\stub\Microsoft\WindowsApps" | Out-Null
+          # a stand-in for the Microsoft Store "python" shortcut: a program that is not Python and fails
+          Copy-Item "$env:WINDIR\System32\findstr.exe" "$home2\stub\Microsoft\WindowsApps\python.exe"
+          $real = (Get-Command python).Source | Split-Path
+          $fail = 0
+          function Run($name, $path, $expect) {
+            foreach ($cmd in "$env:WINDIR\SysWOW64\cmd.exe", "$env:WINDIR\System32\cmd.exe") {
+              $env:PATH = $path; $env:LOCALAPPDATA = $fake; $env:TEMP = "$fake\Temp"; $env:TMP = "$fake\Temp"
+              $out = & $cmd /c $bat /findpy 2>&1 | Out-String
+              $env:PATH = $script:savedPath
+              $bits = if ($cmd -like '*SysWOW64*') { '32-bit' } else { '64-bit' }
+              $ok = ($out -match [regex]::Escape("FOUND-PYTHON: $expect")) -and ($out -notmatch 'unexpected at this time')
+              Write-Host ("{0} {1} ({2}): {3}" -f ($(if ($ok) {'PASS'} else {'FAIL'})), $name, $bits, $out.Trim())
+              if (!$ok) { $script:fail++ }
+            }
+          }
+          $script:savedPath = $env:PATH
+          Run 'no Python' $base 'none'
+          Run 'Store shortcut only' "$base;$home2\stub\Microsoft\WindowsApps" 'none'
+          Run 'Python on PATH only' "$base;$real" (Join-Path $real 'python.exe')
+          New-Item -ItemType Directory -Force "$fake\Programs\Python" | Out-Null
+          Copy-Item -Recurse $real "$fake\Programs\Python\Python312"
+          $want = "$fake\Programs\Python\Python312\python.exe"
+          if (& $want -c "import sys; print(sys.version_info[:2])" | Select-String '3, 1[0-3]') {
+            Run 'Python in a user folder with a space and brackets' "$base;$home2\stub\Microsoft\WindowsApps" $want
+          } else { Write-Host "skip: runner Python is not 3.10-3.13" }
+          if ($fail) { throw "$fail check(s) failed" }
+
+  full-install:
+    name: Full install with no Python (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Setup silently
+        shell: pwsh
+        run: |
+          $ver = (Get-Content dist/VERSION).Trim()
+          Expand-Archive "dist/MunkeBusiness-Setup-$ver-installer.zip" -DestinationPath setup
+          foreach ($p in "$env:WINDIR\py.exe", "$env:WINDIR\pyw.exe") { if (Test-Path $p) { Rename-Item $p "$p.hidden" } }
+          # keep winget reachable (it lives in WindowsApps) but no Python
+          $env:PATH = "$env:WINDIR\System32;$env:WINDIR;$env:WINDIR\System32\WindowsPowerShell\v1.0;$env:LOCALAPPDATA\Microsoft\WindowsApps"
+          $env:MB_SKIP_SPEECH = '1'
+          $dir = 'C:\Users\Luke M (test)\Munke Business'
+          $p = Start-Process -FilePath (Resolve-Path "setup\MunkeBusiness-Setup-$ver.exe").Path -ArgumentList "/S /D=$dir" -Wait -PassThru
+          Write-Host "Setup exit code: $($p.ExitCode)"
+          if (!(Test-Path "$dir\.venv\Scripts\pythonw.exe")) { throw "Setup did not create the Python environment" }
+          & "$dir\.venv\Scripts\python.exe" --version
+          Push-Location $dir
+          & "$dir\.venv\Scripts\python.exe" -c "import stylecut, cv2, numpy, faster_whisper, onnxruntime, PIL; assert hasattr(cv2, 'CascadeClassifier'); print('app', stylecut.__version__, 'packages OK')"
+          if ($LASTEXITCODE) { throw "packages did not load" }
+          Pop-Location

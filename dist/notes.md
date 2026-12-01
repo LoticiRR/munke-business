@@ -1,3 +1,8 @@
+2.16.2: Setup fix for new computers
+
+- Fixed: on a computer without Python, Setup stopped with "...\Python%V\python.exe"" was unexpected at this time" and never installed anything. Setup now finds Python properly and installs Python 3.12 itself when it's missing (with winget, or straight from python.org if winget isn't there).
+- Setup skips the Microsoft Store "python" shortcut, works with user names and folders that have spaces or brackets, and now finds NVIDIA graphics cards when run from Setup.
+
 2.16.1: everything on the tracks drags
 
 - New Effects lane under your footage: every pad effect, spooky look, reaction zoom, scare effect, glitch and VHS stretch shows as a bar. Drag it to move it, drag an edge to make it longer or shorter, click it to jump there, double-click to remove it.
