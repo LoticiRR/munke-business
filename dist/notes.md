@@ -1,3 +1,9 @@
+2.18.4: change the sound of one clip without moving the others
+
+- Fixed: making one clip louder or quieter changed the level of the clips around it in the render, and most of the change itself disappeared. The final loudness step was riding the level over time, so it pulled a quieter clip back up and turned the next clips down after a louder one. Now the whole video gets one steady level for the loudness you picked, worked out as if no clip had been changed, plus a peak limiter so it never clips. A clip you set to -10 dB is 10 dB quieter and every other clip sounds exactly as before.
+- New 🔊 Clip volume bar at the top of the Shot panel when you click a clip, with -3, +3, 0 and Mute. It changes only that clip. Shift- or Ctrl-click more clips and it changes all the selected ones together.
+- The Mixer now says its faders change the whole video, and points to Clip volume for one clip.
+
 2.18.3: the playhead snaps to clip edges
 
 - Drag the yellow playhead (or click or drag along the time ruler) close to the start or end of a clip and it snaps right onto that edge. It works for your footage shots, video and title overlays, memes and B-roll, audio clips, music and sound effects. "Close" is a few pixels at the zoom you're using, so zoom in to land between edges.
