@@ -14,6 +14,11 @@
 - Munke can keep the PC awake while your phone is using it or something is rendering (on by default, in the Phone window).
 - The first time you switch it on, Windows may ask whether Python can use private networks. Press Allow.
 
+2.17.2: Setup repairs half-finished installs
+
+- Fixed: on some computers Munke Business opened but "Make a plan" failed with "No module named 'numpy'". An earlier Setup had used a Python that was too new (3.14 or 3.15), the app's packages couldn't install for it, and Setup still said it was finished. Setup now spots that, rebuilds the app's private Python with Python 3.12, and checks every package really loads before it says it's done. If a download fails, it tries again once.
+- New Repair: if a part is missing, a bar at the top of the app says so with a Repair button that closes the app and puts the missing parts back. "Repair Munke Business" is also in the Start menu.
+
 2.17.1: uses your graphics card on any computer
 
 - Munke Business now checks each computer's graphics card and uses it where that's faster. If the card can't do a job, the job runs on the processor, so it still works on every computer.
