@@ -140,6 +140,7 @@ jobs:
           $env:PATH = "$env:WINDIR\System32;$env:WINDIR;$env:WINDIR\System32\WindowsPowerShell\v1.0;$env:LOCALAPPDATA\Microsoft\WindowsApps"
           $env:MB_SKIP_SPEECH = '1'
           $dir = 'C:\Users\Luke M (test)\Munke Business'
+          Push-Location $dir
           & "$dir\.venv\Scripts\python.exe" -m pip uninstall -y numpy
           & "$dir\.venv\Scripts\python.exe" -c "from stylecut import repair; r = repair.check(); print(r); assert [m['module'] for m in r['missing']][:1] == ['numpy']"
           if ($LASTEXITCODE) { throw "the app didn't notice numpy is missing" }
