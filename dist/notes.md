@@ -1,3 +1,19 @@
+2.18.0: Munke on your phone
+
+- New 📱 Phone button at the top. Switch on "Let my phone connect", scan the QR code with your phone's camera, and Munke opens on your phone. Add it to your home screen and it works like an app. There's nothing to download from an app store.
+- On the phone you can:
+  - See your projects and watch a quick preview of the whole edit, made by your PC.
+  - Tap a shot to play it with its effects, trim its start and end, change its speed, move it, delete it, make it a must-keep, or swap it for another moment. Undo works too.
+  - Add spooky looks and effects (night vision, thermal, found footage, VHS, possession glitch, blood red, lights out, demon voice...), weird moves and voice effects to any shot.
+  - Turn captions on or off and fix caption words.
+  - Make a Short (15 to 90 seconds) from the same videos.
+  - Start the final render and watch its progress, then upload to YouTube, make the TikTok version and share it, or download the video.
+- Your PC does all the work and your footage stays on it. The PC editor picks up changes made on the phone.
+- Security: phone access is off until you switch it on. Each phone pairs once with a code that works one time for 5 minutes, and gets its own key. Paired phones are listed on the PC, and you can remove any of them. Only devices on your home network or your Tailscale can connect, and the phone can't browse your files or change settings.
+- New "Set up remote access" walks you through Tailscale (free), so the phone works on mobile data or any Wi-Fi. It checks each step for you and gives your PC a private secure link. On that link the phone app sends you a notification when a render, upload or Short is done, even when the app is closed. On home Wi-Fi you'll see an alert while Munke is open on the phone.
+- Munke can keep the PC awake while your phone is using it or something is rendering (on by default, in the Phone window).
+- The first time you switch it on, Windows may ask whether Python can use private networks. Press Allow.
+
 2.17.2: Setup repairs half-finished installs
 
 - Fixed: on some computers Munke Business opened but "Make a plan" failed with "No module named 'numpy'". An earlier Setup had used a Python that was too new (3.14 or 3.15), the app's packages couldn't install for it, and Setup still said it was finished. Setup now spots that, rebuilds the app's private Python with Python 3.12, and checks every package really loads before it says it's done. If a download fails, it tries again once.
