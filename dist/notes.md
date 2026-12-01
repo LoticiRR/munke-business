@@ -1,3 +1,7 @@
+2.18.1: easier to find remote access
+
+- The 📱 Phone window now shows "Use it away from home" with a Set up remote access button right away. Before, it only appeared after you switched on "Let my phone connect". Pressing it switches the phone connection on for you and opens the step-by-step Tailscale setup.
+
 2.18.0: Munke on your phone
 
 - New 📱 Phone button at the top. Switch on "Let my phone connect", scan the QR code with your phone's camera, and Munke opens on your phone. Add it to your home screen and it works like an app. There's nothing to download from an app store.
