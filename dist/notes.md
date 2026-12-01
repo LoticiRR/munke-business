@@ -1,4 +1,8 @@
-2.16.1: drag effect edges on the timeline
+2.16.1: everything on the tracks drags
+
+- New Effects lane under your footage: every pad effect, spooky look, reaction zoom, scare effect, glitch and VHS stretch shows as a bar. Drag it to move it, drag an edge to make it longer or shorter, click it to jump there, double-click to remove it.
+- Music bars and memes / B-roll on the transitions lane now drag too: move them, or stretch either edge.
+- On every track the pointer turns into ↔ on an edge you can stretch and a hand in the middle, small grips mark each end, a tip shows the new time, edges snap to the yellow playhead, and the viewer shows the frame under the edge you're dragging.
 
 - Drag the left or right edge of an effect on the timeline to make it start earlier or later, or run longer or shorter. The pointer turns into ↔ on the edge of any clip on a video track, a small grip shows on each end of an effect, a tip shows the new start or end, the edge snaps to the yellow playhead, and the viewer shows the frame at the edge while you drag. The effect re-draws (and re-tracks) for its new length when you let go.
 - Face-found effects can now run past the end of their shot: drag past the cut (or step past it in Fine-tune) and the next shots get the same effect, each one its own effect you can fine-tune.
