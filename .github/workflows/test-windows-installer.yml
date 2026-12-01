@@ -109,4 +109,9 @@ jobs:
           Push-Location $dir
           & "$dir\.venv\Scripts\python.exe" -c "import stylecut, cv2, numpy, faster_whisper, onnxruntime, PIL; assert hasattr(cv2, 'CascadeClassifier'); print('app', stylecut.__version__, 'packages OK')"
           if ($LASTEXITCODE) { throw "packages did not load" }
+          # 2.17.1: face tracking can use any DirectX 12 graphics card, and the hardware report works
+          & "$dir\.venv\Scripts\python.exe" -c "import onnxruntime as o; p = o.get_available_providers(); print('onnxruntime', o.__version__, p); assert 'DmlExecutionProvider' in p"
+          if ($LASTEXITCODE) { throw "DirectML onnxruntime is not installed" }
+          & "$dir\.venv\Scripts\python.exe" -c "from stylecut import hardware as h; d = h.info(True); print(h.summary(d)); assert d['face']['provider']"
+          if ($LASTEXITCODE) { throw "hardware report failed" }
           Pop-Location
