@@ -1,3 +1,11 @@
+2.18.5: timeline fixes (Backspace gap, zoom slider, fixed buttons, follow the playhead)
+
+- Fixed: Backspace never left a gap. Keyboard shortcuts saved before 2.15.5 still had Backspace on "Delete", so it ripple-deleted instead. Those saved shortcuts are now updated once: Backspace leaves black where the selected shot was (or adds 1 s of black at the playhead when nothing is selected), and Delete removes and closes up. You can still change either one in Keyboard shortcuts.
+- Fixed: after clicking the timeline zoom slider, no keyboard shortcut worked until you clicked somewhere else. Sliders let go of the keyboard as soon as you let go of the mouse.
+- The timeline's buttons, zoom and length bar stay put at the top of the timeline. Only the tracks scroll under them, and the time ruler stays visible too.
+- While the video plays, the timeline scrolls along with the playhead, so it never runs off the edge, at any zoom.
+- Includes 2.18.4 (change the sound of one clip without moving the others).
+
 2.18.4: change the sound of one clip without moving the others
 
 - Fixed: making one clip louder or quieter changed the level of the clips around it in the render, and most of the change itself disappeared. The final loudness step was riding the level over time, so it pulled a quieter clip back up and turned the next clips down after a louder one. Now the whole video gets one steady level for the loudness you picked, worked out as if no clip had been changed, plus a peak limiter so it never clips. A clip you set to -10 dB is 10 dB quieter and every other clip sounds exactly as before.
