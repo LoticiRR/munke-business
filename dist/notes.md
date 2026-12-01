@@ -1,3 +1,11 @@
+2.17.1: uses your graphics card on any computer
+
+- Munke Business now checks each computer's graphics card and uses it where that's faster. If the card can't do a job, the job runs on the processor, so it still works on every computer.
+- 10-bit (HEVC) export now uses AMD and Intel graphics as well as NVIDIA and Mac. Older cards that can't do 10-bit export in 8-bit on the card.
+- Face tracking (eyes, veins, possessed eyes) can run on any recent graphics card: NVIDIA, AMD or Intel on Windows, or Apple's chip on a Mac. It times the card against the processor and uses whichever is faster.
+- About now has a "This computer" box. It shows the graphics card and what export, face tracking and captions are using. "Re-check hardware" tests again after a new card or driver.
+- Feedback reports now include the graphics card and what each job used.
+
 2.17.0: studio pack (sound, speed, layers, masks, titles)
 
 - AI voice isolation: one switch per clip (or "Isolate voices in every clip") takes out hiss, hum, wind, fans, AC and room noise and keeps the voice. It runs on your computer with a small built-in AI model. It's free, with no account and no upload. Press "With these settings" to hear 10 seconds before you render.
