@@ -6,6 +6,9 @@ name: Test Windows installer
 #    a space and brackets in its name.
 #  - "Full install" runs the real Setup silently on a machine with Python hidden, into a folder with a
 #    space and brackets, so it has to install Python itself, then checks the app's packages load.
+#    Since 2.17.2 the folder already holds a broken environment made with Python 3.14 (like a PC whose
+#    older Setup used a too-new Python and never got numpy): Setup must rebuild it. Then numpy is removed
+#    and "install.bat /repair" (the app's Repair button) must put it back.
 on:
   pull_request:
     paths: ["dist/**", ".github/workflows/test-windows-installer.yml"]
@@ -92,6 +95,15 @@ jobs:
         os: [windows-2025]
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Leave a broken environment made with Python 3.14 (no packages)
+        shell: pwsh
+        run: |
+          python --version
+          python -m venv 'C:\Users\Luke M (test)\Munke Business\.venv'
+          if ($LASTEXITCODE) { throw "couldn't make the old environment" }
       - name: Run Setup silently
         shell: pwsh
         run: |
@@ -114,4 +126,26 @@ jobs:
           if ($LASTEXITCODE) { throw "DirectML onnxruntime is not installed" }
           & "$dir\.venv\Scripts\python.exe" -c "from stylecut import hardware as h; d = h.info(True); print(h.summary(d)); assert d['face']['provider']"
           if ($LASTEXITCODE) { throw "hardware report failed" }
+          # 2.17.2: Setup rebuilt the 3.14 environment and marked the packages as checked
+          & "$dir\.venv\Scripts\python.exe" -c "import sys; assert (3, 10) <= sys.version_info[:2] <= (3, 13), sys.version"
+          if ($LASTEXITCODE) { throw "the old Python 3.14 environment was kept" }
+          if (!(Test-Path "$dir\.venv\munke-ok.txt")) { throw "Setup didn't mark the packages as checked" }
+          if (!(Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Repair Munke Business.lnk")) { throw "no Repair shortcut" }
+          & "$dir\.venv\Scripts\python.exe" -c "from stylecut import repair; r = repair.check(); print(r); assert r['ok'] and r['can_repair']"
+          if ($LASTEXITCODE) { throw "the app's package check is wrong" }
           Pop-Location
+      - name: Repair puts a missing package back
+        shell: pwsh
+        run: |
+          $env:PATH = "$env:WINDIR\System32;$env:WINDIR;$env:WINDIR\System32\WindowsPowerShell\v1.0;$env:LOCALAPPDATA\Microsoft\WindowsApps"
+          $env:MB_SKIP_SPEECH = '1'
+          $dir = 'C:\Users\Luke M (test)\Munke Business'
+          & "$dir\.venv\Scripts\python.exe" -m pip uninstall -y numpy
+          & "$dir\.venv\Scripts\python.exe" -c "from stylecut import repair; r = repair.check(); print(r); assert [m['module'] for m in r['missing']][:1] == ['numpy']"
+          if ($LASTEXITCODE) { throw "the app didn't notice numpy is missing" }
+          Set-Content -Encoding ascii "$env:RUNNER_TEMP\repair-test.cmd" "@call `"$dir\install.bat`" /repair < NUL"
+          & cmd.exe /c "$env:RUNNER_TEMP\repair-test.cmd"
+          Write-Host "repair exit code: $LASTEXITCODE"
+          & "$dir\.venv\Scripts\python.exe" -c "import numpy; print('numpy', numpy.__version__, 'is back')"
+          if ($LASTEXITCODE) { throw "repair didn't put numpy back" }
+          if (!(Test-Path "$dir\.venv\munke-ok.txt")) { throw "repair didn't mark the packages as checked" }
