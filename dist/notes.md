@@ -1,3 +1,16 @@
+2.17.0: studio pack (sound, speed, layers, masks, titles)
+
+- AI voice isolation: one switch per clip (or "Isolate voices in every clip") takes out hiss, hum, wind, fans, AC and room noise and keeps the voice. It runs on your computer with a small built-in AI model. It's free, with no account and no upload. Press "With these settings" to hear 10 seconds before you render.
+- EQ for every clip (bass, middle, treble) with presets like Warm voice, Clear voice and Less boom. Ten new voice effects: robot, whisper, monster, chipmunk, megaphone, walkie-talkie, underwater, ghost, alien and stadium.
+- Speed ramps: draw how the speed changes inside a shot, or pick Slow-mo hit, Bullet time, Speed up, Slow down, Zip in or Zip out. The live preview plays the changing speed.
+- Masks: draw a box, an oval or any shape on the preview. Then blur, pixelate, darken, brighten, black and white, blood red or glow inside it, or outside it for a spotlight or color pop. Press "Follow it" and the shape follows what it covers through the shot.
+- New Layers track under your footage:
+  - "+ Adjust" adds an adjustment layer, a look over everything under it. It has presets (Horror, Dream, Old film, Flashback...) and sliders for brightness, contrast, color, warmth, blur, dark corners, film grain and more. Drag it and stretch it like any clip.
+  - "Nest" turns the selected shots into one nested clip. Drag it to move them together, give it its own effects, and change the speed of all of it at once.
+- Curve editor: the new "Curves" button in every Keyframes section shows zoom, pan, size, position and opacity as curves. Drag the keys, and pick Ease in, Ease out, Ease in-out, Smooth, Overshoot or Hold for each one.
+- 14 animated title templates at the top of the Show kit tab: Slam, Bounce words, Glitch in, Typewriter, Blood drip, Creepy shake, Neon sign, Rainbow wave, Movie title, Split reveal, Episode title, Stamp, Countdown and Name tag.
+- Includes the 2.16.2 Setup fix.
+
 2.16.2: Setup fix for new computers
 
 - Fixed: on a computer without Python, Setup stopped with "...\Python%V\python.exe"" was unexpected at this time" and never installed anything. Setup now finds Python properly and installs Python 3.12 itself when it's missing (with winget, or straight from python.org if winget isn't there).
