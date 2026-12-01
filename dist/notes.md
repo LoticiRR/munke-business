@@ -1,3 +1,13 @@
+2.18.2: titles show up right away, and Meltdown glitches play in the preview
+
+- Fixed: adding a title (or a picture or video overlay) showed nothing in the preview. It was placed right at the playhead, where its "Pop" entrance starts at 0% opacity, and the start could round to a frame after the playhead. Now it starts on the playhead, and while it's selected and the preview is paused you see it in full so you can edit it. When you play, it still pops in and fades out as before.
+- Fixed: the Opacity and Grow / shrink sliders for an overlay showed the entrance animation (like 1% and 0.33x) instead of what you set. They now show your own values.
+- Fixed: the Chaos weird moves (Meltdown, Frenzy, Rush and Terror) only appeared in the final render, so the timeline showed their icons but the live preview played the clip clean. The preview now shows the picture moves: RGB split, strobe, acid colours, inverted, mirror, flip-flop, pixelated, ghost trail, datamosh, earthquake, zoom pump, TV static, flickering light, night vision, ghost flash and stutter. Moves that change the timing or the voice (fast forward, slow motion, reverse, chipmunk, demon voice, bitcrush and the rest) are named in a tag in the corner of the preview; you hear and see them in Quick draft and the render.
+
+2.18.1: easier to find remote access
+
+- The 📱 Phone window now shows "Use it away from home" with a Set up remote access button right away. Before, it only appeared after you switched on "Let my phone connect". Pressing it switches the phone connection on for you and opens the step-by-step Tailscale setup.
+
 2.18.0: Munke on your phone
 
 - New 📱 Phone button at the top. Switch on "Let my phone connect", scan the QR code with your phone's camera, and Munke opens on your phone. Add it to your home screen and it works like an app. There's nothing to download from an app store.
