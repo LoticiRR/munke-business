@@ -1,3 +1,12 @@
+2.18.6: pick several effects and delete them together
+
+- Effects work like clips now. Click an effect to pick it, then Ctrl-click or Shift-click more to add them (click one again to take it back out). Press Delete or Backspace and they all go at once. Ctrl+Z puts them back.
+- This works for the bars on the Effects lane (glitch, VHS, flash, spooky looks, reaction zooms and the rest) and for the drawn effects on the video tracks (eyes, veins, mist and so on), and you can mix them with sound clips, sound effects and video clips in one selection.
+- Dragging a box across empty timeline space picks Effects lane bars too.
+- The panel on the right says how many effects and clips are picked, with a Delete all button. The toolbar's 🗑 button deletes everything picked as well.
+- Backspace with only effects picked just deletes them. With a shot picked as well, the shot still turns into black like before.
+- Includes 2.18.5.
+
 2.18.5: timeline fixes (Backspace gap, zoom slider, fixed buttons, follow the playhead)
 
 - Fixed: Backspace never left a gap. Keyboard shortcuts saved before 2.15.5 still had Backspace on "Delete", so it ripple-deleted instead. Those saved shortcuts are now updated once: Backspace leaves black where the selected shot was (or adds 1 s of black at the playhead when nothing is selected), and Delete removes and closes up. You can still change either one in Keyboard shortcuts.
