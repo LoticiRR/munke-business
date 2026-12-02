@@ -1,3 +1,15 @@
+2.18.7: copy, cut and paste anything on the timeline
+
+- Ctrl+C copies whatever you picked on the timeline: shots on V1, titles, memes, B-roll and pictures on the video tracks, drawn effects, sound clips, sound effects, music and Effects lane bars. One thing or a whole selection (Ctrl-click, Shift-click or drag a box).
+- Ctrl+V pastes it at the yellow playhead. Things keep their spacing: the first one lands on the playhead and the rest sit the same distance after it as before. Video and sound clips stay on their track, or move to the nearest free one if something is already there.
+- Pasted shots go into V1 at the playhead. The shot there is split and everything after it slides along, the same as dropping a clip in from the Media tab.
+- Ctrl+X cuts (copies, then takes the originals out). Ctrl+D duplicates what's picked right after itself.
+- What you paste is picked straight away, so you can drag it, nudge it or delete it. Every paste and cut is one Ctrl+Z.
+- The copy stays until you copy something else, so you can paste it many times, and into another project.
+- The multi-selection panel has Copy, Cut and Duplicate buttons. The keys are in Keyboard shortcuts (press ?) and can be changed.
+- Fixed: a new shortcut no longer loses its key just because the Image editor uses the same key for something else.
+- Includes 2.18.6 (pick several effects and delete them together).
+
 2.18.6: pick several effects and delete them together
 
 - Effects work like clips now. Click an effect to pick it, then Ctrl-click or Shift-click more to add them (click one again to take it back out). Press Delete or Backspace and they all go at once. Ctrl+Z puts them back.
