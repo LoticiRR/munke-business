@@ -1,3 +1,36 @@
+2.18.14: transitions play in the preview
+
+- Fixed: a built-in transition (Dissolve, Dip to black, wipes, Circle open, Star wipe and the rest) showed as a plain cut when you played the edit, so it looked like it wasn't working. Only Quick draft and the final video had it. The live preview now plays it too, the same way the render does: centred on the cut, with the first shot running on under the second one.
+- It also shows when you pause or scrub through the cut, so you can see exactly where it starts and ends.
+- On the timeline the ◆ marker now stretches across the whole transition, so you can see how long it is. Drag Length in the shot panel and the marker and preview change with it.
+- To delete a transition: click its marker and press Delete (from 2.18.12), or double-click it and press the new ✕ Remove next to Built-in in the shot panel. The shot stays.
+- Includes 2.18.13 (drag the eyes right on the picture) and 2.18.12 (delete anything on the timeline).
+
+2.18.13: drag the eyes right on the picture
+
+- Pause on a frame of an eyes effect and drag an eye on the picture. You don't have to open Change it or the Fine-tune panel first: click the effect on the timeline (or just grab an eye) and the L, R and ✥ rings show on the face.
+- L and R move each eye, ✥ moves both. Let go and the effect is re-drawn there (the Effects tab opens so you can watch it update), and the frames before and after glide to it.
+- Works the same for other effects that follow something (glow, veins, symbols): drag the ✥ ring.
+- The effect's box in the Shot tab now says you can drag it on the picture.
+- Includes 2.18.11 (sound effect fades).
+
+2.18.12: delete anything on the timeline
+
+- Click anything on the timeline and press Delete or Backspace to remove it. That now includes transitions (the small marker at a cut), meme and B-roll inserts, adjustment layers on the Layers lane, and music sections, on top of titles, overlays, effects, sound effects and sound clips.
+- To delete a transition: click its marker at the cut and press Delete. The cut goes back to a plain cut. Double-click the marker if you want to change the transition instead.
+- Shift-click or Ctrl-click to pick several things, even of different kinds (two transitions, a music section and a sound effect), and delete them all at once. Ctrl+Z brings them back.
+- On a shot, Delete still removes it and closes the gap, Backspace still leaves a black gap, and Shift+Backspace still deletes just its sound.
+- Includes 2.18.11 (fade sound effects in and out).
+
+2.18.11: fade sound effects in and out
+
+- Sound effects you place (Braam, Boom, Riser, your Library sounds and the rest) now have Fade in and Fade out, right under Volume when you pick one in Sound > Sound effects. There are quick buttons too: Fade out ½ s, 1 s, or over the whole sound.
+- On the timeline, every sound effect and every sound clip on A2 and up shows two small yellow dots at its top corners. Drag the left dot right to fade in, the right dot left to fade out. The fade shows as a slope across the clip so you can see where it starts.
+- Drag the right edge of a sound effect inward to make it shorter (a Braam that stops after 1 second instead of 2.6). "Full length" in the panel brings the whole sound back.
+- Fades and shorter lengths are heard in the live preview, in Quick draft and in the final video. The Resolve export uses the shorter length too.
+- Copy and paste keeps a sound's fades.
+- Includes 2.18.10 (delete just the sound of a shot).
+
 2.18.10: delete just the sound of a shot
 
 - New 🔇 Delete just the sound. Click a shot (or Shift/Ctrl-click several), then press Shift+Backspace or the button in the 🔊 Clip volume bar. The picture stays and the shot's own sound is gone, like unlinking and deleting the audio in Resolve.
