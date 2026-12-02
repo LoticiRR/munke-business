@@ -1,3 +1,12 @@
+2.18.16: box-select anything on the timeline
+
+- Fixed: dragging a box on the timeline left the yellow box drawn there and picked nothing. The box now goes away when you let go, and everything it touches is picked.
+- The box picks anything on any track: shots on V1, clips on V2 and up, Effects lane bars, adjustment layers, transitions, sound effects, sound clips on A2 and up, and music.
+- While you drag, everything the box touches gets a dashed yellow outline, so you can see what you're about to pick.
+- Start the box on any empty spot of the timeline, including the gaps between tracks. Hold Shift or Ctrl while you drag to add to what's already picked.
+- Press Esc during the drag to drop the box without changing what's picked. Drag past the edge of the timeline and it scrolls along.
+- Then drag, nudge, copy, cut, paste or delete everything picked together, as before.
+
 2.18.15: edit sound like video
 
 - Sound clips on A2 and up, sound effects on the FX lane and music bars now edit the same way as shots on V1.
