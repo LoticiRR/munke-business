@@ -1,3 +1,12 @@
+2.18.9: fade sound effects in and out
+
+- Sound effects you place (Braam, Boom, Riser, your Library sounds and the rest) now have Fade in and Fade out, right under Volume when you pick one in Sound > Sound effects. There are quick buttons too: Fade out ½ s, 1 s, or over the whole sound.
+- On the timeline, every sound effect and every sound clip on A2 and up shows two small yellow dots at its top corners. Drag the left dot right to fade in, the right dot left to fade out. The fade shows as a slope across the clip so you can see where it starts.
+- Drag the right edge of a sound effect inward to make it shorter (a Braam that stops after 1 second instead of 2.6). "Full length" in the panel brings the whole sound back.
+- Fades and shorter lengths are heard in the live preview, in Quick draft and in the final video. The Resolve export uses the shorter length too.
+- Copy and paste keeps a sound's fades.
+- Includes 2.18.8 (multicam sound follows the camera).
+
 2.18.8: multicam sound follows the camera
 
 - New "Sound" switch in the Cams tab: "One mic" or "Follows the camera". With "Follows the camera", each shot uses the mic of the camera you see: switch to Cam 2 and you hear Cam 2's mic, back to Main and you hear the main clip's mic.
