@@ -1,3 +1,8 @@
+2.18.23: Show in folder comes to the front
+
+- Fixed: "Show in folder" (after Move / share, Post it, and sending feedback) opened File Explorer behind the Munke Business window, so it looked like nothing happened. The Explorer window now comes up in front with the file selected.
+- The Move / share window also shows where the .munke file was saved, so you can copy the path.
+
 2.18.21: updates no longer fail with "Access is denied"
 
 - Fixed: Setup could stop with "Could not install packages due to an OSError: [WinError 5] Access is denied" and then "ONNX Runtime - cannot import name 'set_default_logger_callback'". After you close its window, Munke Business keeps running in the background for a minute or more, and it still had the face tracking files open while Setup tried to replace them.
