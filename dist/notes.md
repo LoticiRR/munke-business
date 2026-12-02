@@ -1,10 +1,41 @@
-2.18.18: small fixes from a full test pass
+2.18.20: everything from the full test pass
 
-- Fixed: editing a sound clip, sound effect or music bar (moving, trimming, fades, undo) made the timeline jump back to the top, so the track you were working on scrolled out of view. The timeline now stays where you scrolled it.
-- The file picker now says what it's picking (for example "Pick a sound or music file"), opens in the last folder you used even after you restart the app (or next to your footage the first time), and Esc closes it.
-- Esc now closes the Live pads. While the pads are open, letters like I, R, T and the number keys play pads instead of their usual shortcuts, so it's easy to leave them open by mistake.
-- Caption words: when the speech model can't be downloaded, the Caption words section now says so, with a "Check speech model" link, instead of quietly showing the same button again.
-- When you open Munke Business, the Edit a video tab offers "Pick up where you left off" with your last project, one click to open it.
+Timeline and keys
+- On a laptop screen the timeline now gets more room, so V1 and the sound tracks show without scrolling. Tracks are a little slimmer there, the colour legend is hidden, and an empty spare video track is just a thin line (it grows when you drag something onto it).
+- J, K and L work like Resolve: L plays (press again for 2x, 4x...), J plays backwards (again for faster), K stops. Hold K and tap J or L to move one frame. Ctrl+B splits, like S.
+- Camera shake moved from K to Shift+K. If you saved your own shortcuts, they're moved over for you.
+- Esc no longer blanks the viewer. It closes the Other moments list, or deselects.
+- Split (S) with nothing picked no longer cuts your music. The song still slides with the footage; pick the music bar if you do want to split it.
+- Track names have a dark backing so they read over clips, and an effect that runs over several shots shows as one bar with one name.
+
+Viewer
+- The Play / Shot / Pads / Fun / Scopes buttons under the picture are always visible now. The picture shrinks a bit to fit them, also when a message or the multicam strip appears.
+- The readout under the picture names the camera you're seeing (for example "Cam 2 · camB.mp4") and that clip's own time.
+
+Adding things faster
+- Show kit: double-click a tile, or press its +, to add it at the playhead straight away. A single click still opens its settings, and now scrolls them into view.
+- Media: double-click a sound to put it on the first free sound track at the playhead (pictures and clips go on top of the video). Dropping a sound anywhere on the timeline works too; it finds a free sound track.
+- New Transitions shelf at the top of the Effects tab: every transition plays when you point at it. Drag one onto a cut on the timeline (a yellow line shows which cut), or click it to put it on the cut nearest the playhead. Set the length under the tiles.
+
+Rendering and posting
+- A new render no longer wipes out the last one. The previous video is kept as <name>_v1.mp4 (then _v2, ...), in the same folder.
+- YouTube pack without a transcript: no more made-up titles like "Is This Place Really Haunted?". You get titles that work as they are, plus a few with a [blank] to fill in.
+
+Smaller fixes
+- The message line at the top has a ✕, and clears itself once you carry on editing.
+- "Swap for another moment" says why it couldn't swap right under the button.
+- The section buttons in the Shot tab no longer float over what you're reading.
+- Also in this version (from 2.18.18): the timeline keeps its scroll position after sound edits, the file picker says what it's picking and remembers your folder, Esc closes the picker and the Live pads, Caption words says when the speech model couldn't download, and "Pick up where you left off" opens your last project in one click.
+
+2.18.19: move or share a project
+
+- New 📦 Move / share button, on each project on the Projects tab and at the top of the editor. It packs the edit and everything it uses (videos, sounds, music, pictures, effects, captions and the style) into one .munke file.
+- Pick "Edit and its videos" to take it to any PC, or "Edit only" (a small file) when the other PC already has the same videos; they're found there by name and size.
+- Save it straight into your Google Drive, OneDrive or Dropbox folder, or onto a USB drive, with Change…. YouTube only keeps the finished video, so this is the way to keep editing somewhere else.
+- On the other PC, or for a friend with Munke Business: Projects > Open a moved project…, or just drag the .munke file onto the app. Its files go in Documents\StyleCut\moved, and it opens right where you left off. Files that PC already has are used in place, not copied twice.
+- Captions and the footage scans come along, so nothing has to be listened to again.
+- Opening a project that PC already has asks whether to replace that copy or keep both, so you can move an edit back and forth.
+- Rendered videos and proxies stay behind; they're made again when needed.
 
 2.18.17: Show kit graphics stay up as long as their bar
 
