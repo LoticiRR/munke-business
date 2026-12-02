@@ -1,3 +1,10 @@
+2.18.24: Meltdown and Frenzy glitches all show up
+
+- Fixed: in the live preview, Fast forward, Slow motion, Reverse and the sound glitches (chipmunk voice, demon voice, bitcrush, wobble, echo, haunted whisper, underwater drone) didn't play. They were only named in a tag in the corner, so a Meltdown or Frenzy edit looked like a lot of its glitches were missing. Now the app makes a small copy of each of those shots with its glitch (the same way the final video does it), and the preview plays it in step with the edit, picture and sound. The first time a shot comes up it can take a moment; the next few shots are made ahead while you watch.
+- Fixed: Zoom pump never showed in the final video (only in the preview). It now pumps in and out in the render too.
+- Fixed: Slow motion shots in the final video had only half their frames and ran a bit longer than their sound. They're smooth and the right length now, so the sound stays in sync after them.
+- Picture glitches, zoom, framing and captions are still drawn on top in the preview, as before.
+
 2.18.23: Show in folder comes to the front
 
 - Fixed: "Show in folder" (after Move / share, Post it, and sending feedback) opened File Explorer behind the Munke Business window, so it looked like nothing happened. The Explorer window now comes up in front with the file selected.
