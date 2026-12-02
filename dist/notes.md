@@ -1,3 +1,11 @@
+2.18.12: delete anything on the timeline
+
+- Click anything on the timeline and press Delete or Backspace to remove it. That now includes transitions (the small marker at a cut), meme and B-roll inserts, adjustment layers on the Layers lane, and music sections, on top of titles, overlays, effects, sound effects and sound clips.
+- To delete a transition: click its marker at the cut and press Delete. The cut goes back to a plain cut. Double-click the marker if you want to change the transition instead.
+- Shift-click or Ctrl-click to pick several things, even of different kinds (two transitions, a music section and a sound effect), and delete them all at once. Ctrl+Z brings them back.
+- On a shot, Delete still removes it and closes the gap, Backspace still leaves a black gap, and Shift+Backspace still deletes just its sound.
+- Includes 2.18.11 (fade sound effects in and out).
+
 2.18.11: fade sound effects in and out
 
 - Sound effects you place (Braam, Boom, Riser, your Library sounds and the rest) now have Fade in and Fade out, right under Volume when you pick one in Sound > Sound effects. There are quick buttons too: Fade out ½ s, 1 s, or over the whole sound.
