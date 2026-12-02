@@ -1,5 +1,6 @@
-2.18.32: Setup tries harder when ONNX Runtime files are in use
+2.18.33: News intro in the Show kit
 
-- Fixed: if Munke Business (or a virus scan) was still holding the face-tracking files when Setup updated them, Setup gave up right away with "Access is denied". Now it closes Munke Business again, waits a few seconds and tries up to 3 times before asking for a restart.
-- Setup now treats any leftover piece of the old ONNX Runtime folder as "still in use", so a half-removed folder can't cause "cannot import name ... from 'onnxruntime'" any more.
-- Still in place from 2.18.21: Setup closes Munke Business first (even when it's hidden in the background) and reinstalls ONNX Runtime into an empty folder.
+- New Show kit graphic, **News intro** (Skits group): a full-screen news opener with a turning dotted globe, light rays, panels that slide in, your logo letters (or a logo picture) slamming in with a light glint, and the show name under it. It fades in from black and fades out into your video.
+- Every part can be changed: logo letters, show name, a small line under it, an optional logo picture, logo and background colors, and the globe and light rays can be switched off.
+- **Use as my channel intro** saves it as the intro on the Branding tab, so it plays before your video instead of covering its first seconds (vertical projects save it as the Shorts intro). Or use **Add at the playhead** to lay it over the edit like any other Show kit graphic.
+- No watermark: it's drawn on your PC by Munke Business.
