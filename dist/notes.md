@@ -1,10 +1,7 @@
-2.18.28: Games with a leaderboard
+2.18.29: no more blank timeline when a part of the app doesn't load
 
-- New 🎮 Games tab with five quick games to play while a video renders:
-  - ✂️ Cut on the Beat: hit Space right when each marker crosses the playhead. Combos raise your multiplier.
-  - 🍌 Munke Catch: catch clips, bananas and golden reels, and dodge the glitch bombs.
-  - 🔎 Frame Hunt: spot the glitched frame fast. The grid grows as you go.
-  - 🎬 Timeline Rush: swap the shots back into story order.
-  - 👻 Ghost Snap: sweep your flashlight and snap the ghosts before they fade. Don't fall for the fakes.
-- Every game has a leaderboard with a nickname, the top 10 and your own rank. Switch between Everyone (online) and This PC.
-- After you send a video to the render queue, there's a link to play a game while it renders.
+- Fixed: opening a project could show an empty timeline and an empty Mixer even though the video played and you could hear it. One of the app's script files hadn't loaded when the window opened (the computer was busy), so the timeline couldn't draw.
+- If a part of the app doesn't load the first time, Munke Business now loads it again on its own before you start. If it still can't, a red note tells you to close and reopen the app.
+- The timeline now draws even if the waveform part is missing.
+- The app's built-in server accepts many more connections at once, so this is much less likely to happen on busy PCs.
+- After an update the app always uses the new version of every script, never an old copy.
