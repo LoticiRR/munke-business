@@ -1,3 +1,32 @@
+2.18.20: everything from the full test pass
+
+Timeline and keys
+- On a laptop screen the timeline now gets more room, so V1 and the sound tracks show without scrolling. Tracks are a little slimmer there, the colour legend is hidden, and an empty spare video track is just a thin line (it grows when you drag something onto it).
+- J, K and L work like Resolve: L plays (press again for 2x, 4x...), J plays backwards (again for faster), K stops. Hold K and tap J or L to move one frame. Ctrl+B splits, like S.
+- Camera shake moved from K to Shift+K. If you saved your own shortcuts, they're moved over for you.
+- Esc no longer blanks the viewer. It closes the Other moments list, or deselects.
+- Split (S) with nothing picked no longer cuts your music. The song still slides with the footage; pick the music bar if you do want to split it.
+- Track names have a dark backing so they read over clips, and an effect that runs over several shots shows as one bar with one name.
+
+Viewer
+- The Play / Shot / Pads / Fun / Scopes buttons under the picture are always visible now. The picture shrinks a bit to fit them, also when a message or the multicam strip appears.
+- The readout under the picture names the camera you're seeing (for example "Cam 2 · camB.mp4") and that clip's own time.
+
+Adding things faster
+- Show kit: double-click a tile, or press its +, to add it at the playhead straight away. A single click still opens its settings, and now scrolls them into view.
+- Media: double-click a sound to put it on the first free sound track at the playhead (pictures and clips go on top of the video). Dropping a sound anywhere on the timeline works too; it finds a free sound track.
+- New Transitions shelf at the top of the Effects tab: every transition plays when you point at it. Drag one onto a cut on the timeline (a yellow line shows which cut), or click it to put it on the cut nearest the playhead. Set the length under the tiles.
+
+Rendering and posting
+- A new render no longer wipes out the last one. The previous video is kept as <name>_v1.mp4 (then _v2, ...), in the same folder.
+- YouTube pack without a transcript: no more made-up titles like "Is This Place Really Haunted?". You get titles that work as they are, plus a few with a [blank] to fill in.
+
+Smaller fixes
+- The message line at the top has a ✕, and clears itself once you carry on editing.
+- "Swap for another moment" says why it couldn't swap right under the button.
+- The section buttons in the Shot tab no longer float over what you're reading.
+- Also in this version (from 2.18.18): the timeline keeps its scroll position after sound edits, the file picker says what it's picking and remembers your folder, Esc closes the picker and the Live pads, Caption words says when the speech model couldn't download, and "Pick up where you left off" opens your last project in one click.
+
 2.18.19: move or share a project
 
 - New 📦 Move / share button, on each project on the Projects tab and at the top of the editor. It packs the edit and everything it uses (videos, sounds, music, pictures, effects, captions and the style) into one .munke file.
