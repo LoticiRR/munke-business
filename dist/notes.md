@@ -1,3 +1,24 @@
+2.18.7: copy, cut and paste anything on the timeline
+
+- Ctrl+C copies whatever you picked on the timeline: shots on V1, titles, memes, B-roll and pictures on the video tracks, drawn effects, sound clips, sound effects, music and Effects lane bars. One thing or a whole selection (Ctrl-click, Shift-click or drag a box).
+- Ctrl+V pastes it at the yellow playhead. Things keep their spacing: the first one lands on the playhead and the rest sit the same distance after it as before. Video and sound clips stay on their track, or move to the nearest free one if something is already there.
+- Pasted shots go into V1 at the playhead. The shot there is split and everything after it slides along, the same as dropping a clip in from the Media tab.
+- Ctrl+X cuts (copies, then takes the originals out). Ctrl+D duplicates what's picked right after itself.
+- What you paste is picked straight away, so you can drag it, nudge it or delete it. Every paste and cut is one Ctrl+Z.
+- The copy stays until you copy something else, so you can paste it many times, and into another project.
+- The multi-selection panel has Copy, Cut and Duplicate buttons. The keys are in Keyboard shortcuts (press ?) and can be changed.
+- Fixed: a new shortcut no longer loses its key just because the Image editor uses the same key for something else.
+- Includes 2.18.6 (pick several effects and delete them together).
+
+2.18.6: pick several effects and delete them together
+
+- Effects work like clips now. Click an effect to pick it, then Ctrl-click or Shift-click more to add them (click one again to take it back out). Press Delete or Backspace and they all go at once. Ctrl+Z puts them back.
+- This works for the bars on the Effects lane (glitch, VHS, flash, spooky looks, reaction zooms and the rest) and for the drawn effects on the video tracks (eyes, veins, mist and so on), and you can mix them with sound clips, sound effects and video clips in one selection.
+- Dragging a box across empty timeline space picks Effects lane bars too.
+- The panel on the right says how many effects and clips are picked, with a Delete all button. The toolbar's 🗑 button deletes everything picked as well.
+- Backspace with only effects picked just deletes them. With a shot picked as well, the shot still turns into black like before.
+- Includes 2.18.5.
+
 2.18.5: timeline fixes (Backspace gap, zoom slider, fixed buttons, follow the playhead)
 
 - Fixed: Backspace never left a gap. Keyboard shortcuts saved before 2.15.5 still had Backspace on "Delete", so it ripple-deleted instead. Those saved shortcuts are now updated once: Backspace leaves black where the selected shot was (or adds 1 s of black at the playhead when nothing is selected), and Delete removes and closes up. You can still change either one in Keyboard shortcuts.
