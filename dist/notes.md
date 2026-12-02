@@ -1,3 +1,11 @@
+2.18.10: delete just the sound of a shot
+
+- New 🔇 Delete just the sound. Click a shot (or Shift/Ctrl-click several), then press Shift+Backspace or the button in the 🔊 Clip volume bar. The picture stays and the shot's own sound is gone, like unlinking and deleting the audio in Resolve.
+- It takes out the camera's sound too when you use Multicam, and an L or J cut won't carry that shot's sound into the next one. Your sound clips, music and sound effects aren't touched.
+- The shot shows 🔇 on the timeline, its waveform goes flat, and the live preview, Quick draft, the render and the Resolve export are all silent for it.
+- Press it again (↩ Bring sound back) or Ctrl+Z to put the sound back. You can change the key in Keyboard shortcuts.
+- Includes 2.18.8.
+
 2.18.8: multicam sound follows the camera
 
 - New "Sound" switch in the Cams tab: "One mic" or "Follows the camera". With "Follows the camera", each shot uses the mic of the camera you see: switch to Cam 2 and you hear Cam 2's mic, back to Main and you hear the main clip's mic.
