@@ -1,3 +1,11 @@
+2.18.13: drag the eyes right on the picture
+
+- Pause on a frame of an eyes effect and drag an eye on the picture. You don't have to open Change it or the Fine-tune panel first: click the effect on the timeline (or just grab an eye) and the L, R and ✥ rings show on the face.
+- L and R move each eye, ✥ moves both. Let go and the effect is re-drawn there (the Effects tab opens so you can watch it update), and the frames before and after glide to it.
+- Works the same for other effects that follow something (glow, veins, symbols): drag the ✥ ring.
+- The effect's box in the Shot tab now says you can drag it on the picture.
+- Includes 2.18.11 (sound effect fades).
+
 2.18.10: delete just the sound of a shot
 
 - New 🔇 Delete just the sound. Click a shot (or Shift/Ctrl-click several), then press Shift+Backspace or the button in the 🔊 Clip volume bar. The picture stays and the shot's own sound is gone, like unlinking and deleting the audio in Resolve.
