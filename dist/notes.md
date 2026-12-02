@@ -1,3 +1,13 @@
+2.18.19: move or share a project
+
+- New 📦 Move / share button, on each project on the Projects tab and at the top of the editor. It packs the edit and everything it uses (videos, sounds, music, pictures, effects, captions and the style) into one .munke file.
+- Pick "Edit and its videos" to take it to any PC, or "Edit only" (a small file) when the other PC already has the same videos; they're found there by name and size.
+- Save it straight into your Google Drive, OneDrive or Dropbox folder, or onto a USB drive, with Change…. YouTube only keeps the finished video, so this is the way to keep editing somewhere else.
+- On the other PC, or for a friend with Munke Business: Projects > Open a moved project…, or just drag the .munke file onto the app. Its files go in Documents\StyleCut\moved, and it opens right where you left off. Files that PC already has are used in place, not copied twice.
+- Captions and the footage scans come along, so nothing has to be listened to again.
+- Opening a project that PC already has asks whether to replace that copy or keep both, so you can move an edit back and forth.
+- Rendered videos and proxies stay behind; they're made again when needed.
+
 2.18.17: Show kit graphics stay up as long as their bar
 
 - Fixed: a Show kit graphic (like News broadcast) that was made longer on the timeline than it was first made started flickering on and off in the live preview after a few seconds, and in the final video it just vanished at that point. The graphic was still the short one it was made as, and the preview kept restarting it from the top.
