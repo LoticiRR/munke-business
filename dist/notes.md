@@ -1,3 +1,11 @@
+2.18.17: Show kit graphics stay up as long as their bar
+
+- Fixed: a Show kit graphic (like News broadcast) that was made longer on the timeline than it was first made started flickering on and off in the live preview after a few seconds, and in the final video it just vanished at that point. The graphic was still the short one it was made as, and the preview kept restarting it from the top.
+- Now when you drag the end of a Show kit bar, or type a new Length, the graphic is drawn again at the new length, so it stays up (and fades out) right where its bar ends. You'll see "Drawing the … again" while it works, usually a few seconds.
+- Quick draft and the final render check this too, so a graphic is never cut short in the video.
+- How to change how long a Show kit graphic stays: drag the end of its bar on the timeline, or pick it, change Length in the Show kit panel and press "Update the selected one". The Length box under the preview works too.
+- Any video clip on V2 and up now simply ends at its last frame in the preview instead of flickering, the same as in the render.
+
 2.18.16: box-select anything on the timeline
 
 - Fixed: dragging a box on the timeline left the yellow box drawn there and picked nothing. The box now goes away when you let go, and everything it touches is picked.
