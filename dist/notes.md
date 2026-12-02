@@ -1,6 +1,5 @@
-2.18.31: boxed Black eyes cover both eyes
+2.18.32: Setup tries harder when ONNX Runtime files are in use
 
-- Fixed: with Black eyes set to "I'll box the eye" and Both picked, only the eye you boxed went black. Now the app finds the face next to your box and blacks out both eyes, shaped to the eyelids and following blinks, just like "Find the face for me".
-- If the face isn't clear enough there (a hood, the dark, a side view), it still covers the eye you boxed and tells you to add a second Black eyes for the other eye.
-- Picking Left or Right with a box works as before: just the eye you boxed.
-- Black eyes you already made are drawn again the new way the next time they play or render.
+- Fixed: if Munke Business (or a virus scan) was still holding the face-tracking files when Setup updated them, Setup gave up right away with "Access is denied". Now it closes Munke Business again, waits a few seconds and tries up to 3 times before asking for a restart.
+- Setup now treats any leftover piece of the old ONNX Runtime folder as "still in use", so a half-removed folder can't cause "cannot import name ... from 'onnxruntime'" any more.
+- Still in place from 2.18.21: Setup closes Munke Business first (even when it's hidden in the background) and reinstalls ONNX Runtime into an empty folder.
