@@ -1,3 +1,11 @@
+2.18.18: small fixes from a full test pass
+
+- Fixed: editing a sound clip, sound effect or music bar (moving, trimming, fades, undo) made the timeline jump back to the top, so the track you were working on scrolled out of view. The timeline now stays where you scrolled it.
+- The file picker now says what it's picking (for example "Pick a sound or music file"), opens in the last folder you used even after you restart the app (or next to your footage the first time), and Esc closes it.
+- Esc now closes the Live pads. While the pads are open, letters like I, R, T and the number keys play pads instead of their usual shortcuts, so it's easy to leave them open by mistake.
+- Caption words: when the speech model can't be downloaded, the Caption words section now says so, with a "Check speech model" link, instead of quietly showing the same button again.
+- When you open Munke Business, the Edit a video tab offers "Pick up where you left off" with your last project, one click to open it.
+
 2.18.17: Show kit graphics stay up as long as their bar
 
 - Fixed: a Show kit graphic (like News broadcast) that was made longer on the timeline than it was first made started flickering on and off in the live preview after a few seconds, and in the final video it just vanished at that point. The graphic was still the short one it was made as, and the preview kept restarting it from the top.
