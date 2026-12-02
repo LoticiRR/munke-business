@@ -1,10 +1,6 @@
-2.18.30: Games glow-up
+2.18.31: boxed Black eyes cover both eyes
 
-- Your munke is the star of every game, drawn exactly as you drew it.
-- New art in all five games: a neon studio, a night city skyline, a film lightbox, a screening room and a haunted room.
-- Each game opens with a title screen. Press Space or click to start.
-- Set a new high score and your munke dances with confetti and a fanfare. Game over, and it flops over seeing stars.
-- Streaks of 10, 20 and 30 make the edges glow and the music build in Cut on the Beat and Munke Catch.
-- Ghost Snap: the flashlight stutters and the room creaks right before a ghost shows up.
-- Smoother motion everywhere: items pop in, the munke squashes on a catch, frames deal in and swapped shots glide.
-- Leaderboard: gold, silver and bronze rows, with a crowned munke at number 1.
+- Fixed: with Black eyes set to "I'll box the eye" and Both picked, only the eye you boxed went black. Now the app finds the face next to your box and blacks out both eyes, shaped to the eyelids and following blinks, just like "Find the face for me".
+- If the face isn't clear enough there (a hood, the dark, a side view), it still covers the eye you boxed and tells you to add a second Black eyes for the other eye.
+- Picking Left or Right with a box works as before: just the eye you boxed.
+- Black eyes you already made are drawn again the new way the next time they play or render.
