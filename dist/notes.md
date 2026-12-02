@@ -1,7 +1,10 @@
-2.18.29: no more blank timeline when a part of the app doesn't load
+2.18.30: Games glow-up
 
-- Fixed: opening a project could show an empty timeline and an empty Mixer even though the video played and you could hear it. One of the app's script files hadn't loaded when the window opened (the computer was busy), so the timeline couldn't draw.
-- If a part of the app doesn't load the first time, Munke Business now loads it again on its own before you start. If it still can't, a red note tells you to close and reopen the app.
-- The timeline now draws even if the waveform part is missing.
-- The app's built-in server accepts many more connections at once, so this is much less likely to happen on busy PCs.
-- After an update the app always uses the new version of every script, never an old copy.
+- Your munke is the star of every game, drawn exactly as you drew it.
+- New art in all five games: a neon studio, a night city skyline, a film lightbox, a screening room and a haunted room.
+- Each game opens with a title screen. Press Space or click to start.
+- Set a new high score and your munke dances with confetti and a fanfare. Game over, and it flops over seeing stars.
+- Streaks of 10, 20 and 30 make the edges glow and the music build in Cut on the Beat and Munke Catch.
+- Ghost Snap: the flashlight stutters and the room creaks right before a ghost shows up.
+- Smoother motion everywhere: items pop in, the munke squashes on a catch, frames deal in and swapped shots glide.
+- Leaderboard: gold, silver and bronze rows, with a crowned munke at number 1.
