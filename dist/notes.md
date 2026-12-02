@@ -1,3 +1,12 @@
+2.18.8: multicam sound follows the camera
+
+- New "Sound" switch in the Cams tab: "One mic" or "Follows the camera". With "Follows the camera", each shot uses the mic of the camera you see: switch to Cam 2 and you hear Cam 2's mic, back to Main and you hear the main clip's mic.
+- Where the camera changes in the middle of one take, the two mics crossfade over a fraction of a second so the switch doesn't pop or dip. Cuts between different moments keep their normal short fades.
+- It works in the live preview while you switch angles, in the render and in the Resolve export.
+- A camera without sound uses the main clip's mic on its shots. Only one mic plays at a time, so there's no echo.
+- "One mic" works like before: pick one camera's mic (or the main clip's) for the whole clip. The switch can also get a keyboard shortcut in Keyboard shortcuts (press ?).
+- Includes 2.18.7 (copy, cut and paste on the timeline).
+
 2.18.7: copy, cut and paste anything on the timeline
 
 - Ctrl+C copies whatever you picked on the timeline: shots on V1, titles, memes, B-roll and pictures on the video tracks, drawn effects, sound clips, sound effects, music and Effects lane bars. One thing or a whole selection (Ctrl-click, Shift-click or drag a box).
