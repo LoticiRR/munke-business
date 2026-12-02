@@ -1,3 +1,17 @@
+2.18.15: edit sound like video
+
+- Sound clips on A2 and up, sound effects on the FX lane and music bars now edit the same way as shots on V1.
+- Split: put the playhead over a sound and press S (or the ✂ button). With nothing picked, S cuts V1 and every linked track under the playhead, now including music and sound effects. With a sound picked, only that sound is cut. Both halves keep playing the right part of the sound, with no fade or dip at the cut.
+- Trim: grab the start or end of any sound and drag. Dragging the start trims into the sound (the part you cut off is gone) instead of sliding the whole sound along. Sound effects and music can now be trimmed at the start too.
+- Ctrl-drag an edge to ripple: everything after it on the same track moves up or back with it. Alt-drag an edge where two sounds touch to roll the cut between them.
+- Alt-drag the middle of a sound to slip it: it stays in place and plays an earlier or later part of the sound.
+- Edges and moves snap to the yellow playhead, to cuts and to the edges of other clips (🧲 on). Hold Shift while dragging for no snap.
+- The shot keys work on a picked sound too: I and O start or end it at the playhead, [ ] and , . move its start or end by 1 second (Shift for one frame), and Alt+← / Alt+→ swap it with the sound before or after it on its track. New Shift+Delete deletes the picked sounds and closes the gap on their track.
+- Music: you can Ctrl-click, Shift-click or box-select several music bars and drag, nudge, change the volume of, copy, cut, paste or delete them together. Music bars show their waveform and have fade dots on their corners like sound clips. The music panel has "Starts this far into the song", Fade in and Fade out.
+- Music now plays in the live preview. Before, you only heard it in Quick draft and the final video.
+- All of it is heard the same way in the live preview, Quick draft, the final video and the Resolve export.
+- Includes 2.18.14 (transitions in the preview), 2.18.13, 2.18.12 and 2.18.11.
+
 2.18.14: transitions play in the preview
 
 - Fixed: a built-in transition (Dissolve, Dip to black, wipes, Circle open, Star wipe and the rest) showed as a plain cut when you played the edit, so it looked like it wasn't working. Only Quick draft and the final video had it. The live preview now plays it too, the same way the render does: centred on the cut, with the first shot running on under the second one.
