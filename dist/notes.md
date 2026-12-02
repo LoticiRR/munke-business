@@ -1,3 +1,19 @@
+2.18.14: transitions play in the preview
+
+- Fixed: a built-in transition (Dissolve, Dip to black, wipes, Circle open, Star wipe and the rest) showed as a plain cut when you played the edit, so it looked like it wasn't working. Only Quick draft and the final video had it. The live preview now plays it too, the same way the render does: centred on the cut, with the first shot running on under the second one.
+- It also shows when you pause or scrub through the cut, so you can see exactly where it starts and ends.
+- On the timeline the ◆ marker now stretches across the whole transition, so you can see how long it is. Drag Length in the shot panel and the marker and preview change with it.
+- To delete a transition: click its marker and press Delete (from 2.18.12), or double-click it and press the new ✕ Remove next to Built-in in the shot panel. The shot stays.
+- Includes 2.18.13 (drag the eyes right on the picture) and 2.18.12 (delete anything on the timeline).
+
+2.18.13: drag the eyes right on the picture
+
+- Pause on a frame of an eyes effect and drag an eye on the picture. You don't have to open Change it or the Fine-tune panel first: click the effect on the timeline (or just grab an eye) and the L, R and ✥ rings show on the face.
+- L and R move each eye, ✥ moves both. Let go and the effect is re-drawn there (the Effects tab opens so you can watch it update), and the frames before and after glide to it.
+- Works the same for other effects that follow something (glow, veins, symbols): drag the ✥ ring.
+- The effect's box in the Shot tab now says you can drag it on the picture.
+- Includes 2.18.11 (sound effect fades).
+
 2.18.12: delete anything on the timeline
 
 - Click anything on the timeline and press Delete or Backspace to remove it. That now includes transitions (the small marker at a cut), meme and B-roll inserts, adjustment layers on the Layers lane, and music sections, on top of titles, overlays, effects, sound effects and sound clips.
