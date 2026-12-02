@@ -1,11 +1,19 @@
-2.18.9: fade sound effects in and out
+2.18.11: fade sound effects in and out
 
 - Sound effects you place (Braam, Boom, Riser, your Library sounds and the rest) now have Fade in and Fade out, right under Volume when you pick one in Sound > Sound effects. There are quick buttons too: Fade out ½ s, 1 s, or over the whole sound.
 - On the timeline, every sound effect and every sound clip on A2 and up shows two small yellow dots at its top corners. Drag the left dot right to fade in, the right dot left to fade out. The fade shows as a slope across the clip so you can see where it starts.
 - Drag the right edge of a sound effect inward to make it shorter (a Braam that stops after 1 second instead of 2.6). "Full length" in the panel brings the whole sound back.
 - Fades and shorter lengths are heard in the live preview, in Quick draft and in the final video. The Resolve export uses the shorter length too.
 - Copy and paste keeps a sound's fades.
-- Includes 2.18.8 (multicam sound follows the camera).
+- Includes 2.18.10 (delete just the sound of a shot).
+
+2.18.10: delete just the sound of a shot
+
+- New 🔇 Delete just the sound. Click a shot (or Shift/Ctrl-click several), then press Shift+Backspace or the button in the 🔊 Clip volume bar. The picture stays and the shot's own sound is gone, like unlinking and deleting the audio in Resolve.
+- It takes out the camera's sound too when you use Multicam, and an L or J cut won't carry that shot's sound into the next one. Your sound clips, music and sound effects aren't touched.
+- The shot shows 🔇 on the timeline, its waveform goes flat, and the live preview, Quick draft, the render and the Resolve export are all silent for it.
+- Press it again (↩ Bring sound back) or Ctrl+Z to put the sound back. You can change the key in Keyboard shortcuts.
+- Includes 2.18.8.
 
 2.18.8: multicam sound follows the camera
 
