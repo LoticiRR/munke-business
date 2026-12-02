@@ -1,3 +1,10 @@
+2.18.21: updates no longer fail with "Access is denied"
+
+- Fixed: Setup could stop with "Could not install packages due to an OSError: [WinError 5] Access is denied" and then "ONNX Runtime - cannot import name 'set_default_logger_callback'". After you close its window, Munke Business keeps running in the background for a minute or more, and it still had the face tracking files open while Setup tried to replace them.
+- Setup now closes Munke Business itself before it changes anything, including that background part. It reopens at the end as usual.
+- The face tracking package is removed completely and put back clean, so a half-replaced copy can't be left behind. If something else still has the files open, Setup tells you to restart the PC and run it again.
+- Updates are faster: when the list of packages hasn't changed and they all work, Setup skips downloading them again. Repair Munke Business in the Start menu still does the full check and fix.
+
 2.18.20: everything from the full test pass
 
 Timeline and keys

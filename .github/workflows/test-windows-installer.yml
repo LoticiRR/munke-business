@@ -9,6 +9,8 @@ name: Test Windows installer
 #    Since 2.17.2 the folder already holds a broken environment made with Python 3.14 (like a PC whose
 #    older Setup used a too-new Python and never got numpy): Setup must rebuild it. Then numpy is removed
 #    and "install.bat /repair" (the app's Repair button) must put it back.
+#    Since 2.18.21 an update runs while a Python still holds onnxruntime open and half-replaced: Setup must
+#    close it and reinstall onnxruntime cleanly, and an update with the same package list skips pip.
 on:
   pull_request:
     paths: ["dist/**", ".github/workflows/test-windows-installer.yml"]
@@ -150,3 +152,40 @@ jobs:
           & "$dir\.venv\Scripts\python.exe" -c "import numpy; print('numpy', numpy.__version__, 'is back')"
           if ($LASTEXITCODE) { throw "repair didn't put numpy back" }
           if (!(Test-Path "$dir\.venv\munke-ok.txt")) { throw "repair didn't mark the packages as checked" }
+      - name: Update while the app still holds ONNX Runtime (2.18.21)
+        shell: pwsh
+        run: |
+          # 2.18.19 on a real PC: the app kept running in the background after its window was closed, with
+          # onnxruntime loaded. Setup's pip then hit "[WinError 5] Access is denied" and left a half-replaced
+          # onnxruntime ("cannot import name 'set_default_logger_callback'"). Setup must close it and clean up.
+          $env:PATH = "$env:WINDIR\System32;$env:WINDIR;$env:WINDIR\System32\WindowsPowerShell\v1.0;$env:LOCALAPPDATA\Microsoft\WindowsApps"
+          $env:MB_SKIP_SPEECH = '1'
+          $dir = 'C:\Users\Luke M (test)\Munke Business'
+          $py = "$dir\.venv\Scripts\python.exe"
+          Push-Location $dir
+          # a Python that has onnxruntime's files open, like the app does
+          $holder = Start-Process -FilePath $py -ArgumentList '-c', '"import onnxruntime, time; time.sleep(1800)"' -PassThru -WindowStyle Hidden
+          Start-Sleep -Seconds 8
+          $pyd = "$dir\.venv\Lib\site-packages\onnxruntime\capi\onnxruntime_pybind11_state.pyd"
+          try { Remove-Item $pyd -ErrorAction Stop; throw "the test Python didn't lock onnxruntime" } catch { Write-Host "onnxruntime is in use: $($_.Exception.Message)" }
+          # the half-replaced state from the bug report, and an update with a changed package list
+          Add-Content "$dir\.venv\Lib\site-packages\onnxruntime\__init__.py" "`nfrom onnxruntime.capi._pybind_state import set_default_logger_callback_missing"
+          & $py -c "import onnxruntime"
+          if (!$LASTEXITCODE) { throw "couldn't break onnxruntime for the test" }
+          Remove-Item "$dir\.venv\munke-req.txt" -ErrorAction SilentlyContinue
+          Set-Content -Encoding ascii "$env:RUNNER_TEMP\update-test.cmd" "@call `"$dir\install.bat`" /quiet < NUL"
+          & cmd.exe /c "$env:RUNNER_TEMP\update-test.cmd"
+          Write-Host "install.bat exit code: $LASTEXITCODE"
+          if ($LASTEXITCODE) { throw "the update failed" }
+          if (Get-Process -Id $holder.Id -ErrorAction SilentlyContinue) { throw "Setup didn't close the Python that held onnxruntime" }
+          & $py -c "import onnxruntime as o; p = o.get_available_providers(); print('onnxruntime', o.__version__, p); assert 'DmlExecutionProvider' in p"
+          if ($LASTEXITCODE) { throw "onnxruntime wasn't put back cleanly" }
+          & $py -m pip list 2>$null | Select-String onnxruntime
+          if (@(& $py -m pip list 2>$null | Select-String '^onnxruntime\s').Count) { throw "the plain onnxruntime was left next to DirectML" }
+          if (!(Test-Path "$dir\.venv\munke-ok.txt") -or !(Test-Path "$dir\.venv\munke-req.txt")) { throw "Setup didn't mark the packages as checked" }
+          # the next update with the same package list doesn't run pip at all
+          $out = & cmd.exe /c "$env:RUNNER_TEMP\update-test.cmd" 2>&1 | Out-String
+          Write-Host $out
+          if ($out -notmatch 'already up to date') { throw "an unchanged update ran pip again" }
+          if (!(Test-Path "$dir\.venv\munke-ok.txt")) { throw "the quick update didn't mark the packages as checked" }
+          Pop-Location
