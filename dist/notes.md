@@ -1,7 +1,6 @@
-2.18.26: Change every word in Show kit graphics
+2.18.27: Ask Claude (beta)
 
-- Every word on every Show kit graphic can be changed now. Words that used to be stuck are fields: the News broadcast LIVE badge, the VS card's middle word, CASE FILE, the Previously on corner (◀◀ PLAY), "Source:", the spirit box "OR" and "HOW CLEAR", MAX RAGE, the countdown's #, and the HUD timer label.
-- Clearing a field now really takes those words off (for example an empty Tab or Ticker label on the News broadcast), instead of the old default coming back.
-- Select a Show kit graphic on the timeline and all its words show right in the Shot panel. Type, and the graphic is drawn again a moment after you stop, so the preview and the render show your words. The Show kit tab also loads the selected graphic's words by itself.
-- Before you add one, the Show kit tab shows a picture of how your words will look.
-- News broadcast: the name and role can show without a headline.
+- New for beta testers: a 💬 Ask Claude button at the top of the window opens a chat panel. Ask how to do something, or say what went wrong, and Claude answers right there. It knows the app, and it can see your app version, PC, graphics card, the screen you're on and recent errors (never your videos or projects).
+- When you close the chat (or press New chat), the conversation goes to the Munke Business team with the error log, so problems you mention get fixed.
+- The chat only shows while beta testing is on. When beta ends it disappears by itself, no update needed.
+- Also includes 2.18.26: every word in Show kit graphics can be changed.
