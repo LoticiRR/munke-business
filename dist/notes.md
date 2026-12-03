@@ -1,5 +1,5 @@
-2.18.37: Drag a whole camera clip on its row
+2.18.38: A bigger, readier editor screen
 
-- **Camera rows show the whole clip.** Open the ^ on V1 and each camera is now one bar that runs from its first frame to its last, with thumbnails, instead of pieces cut to the V1 shots.
-- **Drag moves the whole clip.** Grab anywhere on a camera's bar and it slides as one piece, so you can line it up exactly where you want. The front and end no longer seem to trim. The tip shows how far it moved, and Undo puts it back.
-- A thin strip under each bar still marks the V1 shots where that camera is showing.
+- **The picture is there when you open a project.** The viewer shows the first frame, paused, instead of a black box with a Play button. Space (or Play) starts from there, and clicking a shot jumps the picture to it.
+- **Short edits fill the timeline.** When a project opens, an edit that would only use part of the timeline's width is zoomed to fill it, so the clips are bigger and the time ruler has more marks. Long edits keep the old zoom.
+- **Bigger preview on laptops.** On screens 900 pixels tall or less, the timeline starts a little shorter so the picture gets about 80% more room (on a 1366×768 laptop it goes from 288×162 to 386×217). Dragging the border between them still works and is remembered.
