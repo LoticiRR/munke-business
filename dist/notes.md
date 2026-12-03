@@ -1,4 +1,5 @@
-2.18.36: A lock on every timeline row
+2.18.37: Drag a whole camera clip on its row
 
-- **🔒 on every row.** V1, Effects, Layers, FX, Transitions and Music now have a lock, like the video tracks above V1, the sound tracks and the camera rows already did. On a locked row nothing can be picked, dragged, trimmed, dropped onto or box-selected, and the keys that cut, trim, move or delete shots leave a locked V1 alone. Click 🔒 again to unlock.
-- Box select now skips every locked row, including locked video and sound tracks.
+- **Camera rows show the whole clip.** Open the ^ on V1 and each camera is now one bar that runs from its first frame to its last, with thumbnails, instead of pieces cut to the V1 shots.
+- **Drag moves the whole clip.** Grab anywhere on a camera's bar and it slides as one piece, so you can line it up exactly where you want. The front and end no longer seem to trim. The tip shows how far it moved, and Undo puts it back.
+- A thin strip under each bar still marks the V1 shots where that camera is showing.
