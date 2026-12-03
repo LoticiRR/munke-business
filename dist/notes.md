@@ -1,9 +1,7 @@
-2.18.42: Three-point editing and a draft of just one part
+2.19.0: Edit together with your team
 
-- **Source viewer edits.** On the Media tab, pick a clip and mark the part you want: with the mouse over its picture, press I and O (or use Start here / End here). An orange bar under the picture shows the part. Then:
-  - **Insert (F9)** puts it in at the playhead and pushes the rest of the edit along.
-  - **Overwrite (F10)** lays it over the edit at the playhead for the same length. Nothing after it moves, so music and effects stay lined up.
-  - **At the end (Shift+F12)** adds it after the last shot.
-- **Draft just one part.** Mark a range on the timeline with Alt+I and Alt+O at the playhead, or hold Shift and drag along the time ruler. Press ▶ Draft on the blue band and only that stretch is rendered, so checking a 6-second effect takes seconds, not a whole Quick draft. Alt+X clears the range.
-- **Reminder: roll and slip were already there.** Alt-drag the edge between two shots to roll the cut (one gets longer, the other shorter, nothing else moves). Alt-drag the middle of a shot to slip it (same spot in the edit, earlier or later part of the clip). A plain edge drag is a ripple trim.
-- All new keys can be changed under Keyboard shortcuts. If you already use one of them for something else, yours stay.
+- **Team folder.** Share a project through a Google Drive, OneDrive or Dropbox folder that your team shares. Press **👥 Team** in the editor, pick the folder, and Munke Business copies the edit and its videos there. Everyone else opens it from the new **Team folder** card on the Projects tab, and each save reaches the others on its own.
+- **See who's editing.** The 👥 button in the editor says when someone else has the same edit open, and Munke Business asks before you open an edit someone is already in.
+- **Nothing gets lost when two people save at once.** If someone saved while you were changing the edit, both versions are kept and you choose: use theirs, keep yours (theirs goes to the history), or keep both as separate projects. Copies the sync app makes on its own are listed too. The last 40 saves are kept in the team folder's history folder.
+- **Split an edit into parts.** In 👥 Team, split the edit into 2 to 6 even parts, or at your markers, and type who is doing each one. Each part becomes its own project (in the team folder, or sent with 📦 Move / share). When a part is marked done, press **Merge back**: its shots, layers, sounds and markers go into the main edit, and everything after it moves along. Ctrl+Z undoes a merge.
+- Everything still stays on your own PCs and your shared folder. Nothing goes through a server.
