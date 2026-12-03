@@ -1,6 +1,4 @@
-2.19.5: Sharing the whole edit is clear now
+## Munke Business 2.19.6
 
-- **👥 Team says plainly that the whole edit is shared.** Once an edit is in your team folder, the Team panel opens with "✓ This whole edit is shared with your team", how the others open it (Projects tab › Team card › Open), and a Show in folder button.
-- Before sharing, the button reads **Share the whole edit**.
-- **Splitting into parts is now optional and folded away** under "Optional: split it into parts", for when different people should each do a different stretch.
-- Includes everything in 2.19.4.
+- Fixed: the sound level meter beside the preview (the two thin left/right bars) could get stuck at an old size and stretch down over the timeline after the viewer got smaller while the video was paused. It now always sits beside the picture and never reaches past the viewer.
+- Steadier preview resizing: the viewer, side tabs and timeline toolbar resize once per frame instead of fighting each other (stops the "ResizeObserver loop" flood in the error log).
