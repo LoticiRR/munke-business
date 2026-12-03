@@ -1,5 +1,5 @@
-2.19.3: Typing in the team folder boxes works again
+2.19.4: Bug sweep fixes
 
-- **Fixed: your name and the team folder path got wiped while you typed.** The Projects tab refreshes every few seconds, and it was redrawing the "Edit with your team" card each time, so whatever you were typing (and the folder name) disappeared. Now it leaves the card alone while you're typing in it, have "Use a different folder" open, or are reading the share steps.
-- The browser's "Saved info" pop-up no longer covers those boxes (or the folder box in Move / share).
-- Includes everything in 2.19.2 (one-click Google Drive) and 2.19.1 (Film tab).
+- **Each part of a split edit renders to its own video.** Rendering Part 1 or Part 2 used to save over the main edit's video file name (the old one became _v1). Parts now save as ..._part_1.mp4, ..._part_2.mp4.
+- **Esc closes more windows.** The "drag a box around what to follow" window, the Phone window and the About window now close with Esc, like the rest.
+- Includes everything in 2.19.3 (team folder boxes keep what you type).
