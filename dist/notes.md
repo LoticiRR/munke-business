@@ -1,6 +1,4 @@
-2.18.40: Markers, full-screen preview and sound meters
+2.18.41: Track headers with mute and solo
 
-- **Timeline markers.** Press Ctrl+M (or the new flag button on the timeline toolbar) to drop a marker at the playhead, for example "knock at the door" while you watch raw ghost-hunt footage. Click a marker to jump there, drag it to move it, double-click it to add a note or pick a color, right-click to remove it. Shift+↓ and Shift+↑ jump to the next and previous marker. Markers are saved with the project and go to DaVinci Resolve in the timeline export.
-- **Full-screen preview.** Press Ctrl+F, click ⛶ under the picture, or double-click the picture. The controls fade in at the bottom when you move the mouse there. Esc comes back.
-- **Sound meters.** A left/right level meter now sits beside the picture while it plays, with a peak line that holds for a moment. It turns red when the sound hits 0 dB and may distort.
-- The new keys can be changed under Keyboard shortcuts like the others. If you already use Ctrl+M, Ctrl+F or Shift+↑/↓ for something else, yours stay as they are.
+- **Track header column.** Every timeline row now has its name and buttons in a column on the left, like in Resolve. It stays put when you scroll the timeline sideways, and it no longer covers the start of your first clip.
+- **M and S on every sound row.** V1 (your footage's sound), FX, Music and each A2+ sound row has an M (mute) and an S (solo) button. Mute silences that row. Solo plays only the soloed rows, so you can listen to just the EVP track or just the music. Click S again to go back to how it was. Both work in the live preview and in the final render, and Ctrl+Z undoes them.
