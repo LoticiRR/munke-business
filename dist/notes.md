@@ -1,14 +1,7 @@
-2.19.1: Short film tools
+2.19.2: Pick Google Drive in one click
 
-- **Film mode.** A new 🎬 Film style for auto edit keeps every scene in script order, keeps the whole performance, and trims only the slate talk ("action", "rolling", "restart... go") and the chatter after "cut".
-- **New 🎬 Film tab in the editor** with everything for a short film in one place:
-  - **Pick the best take.** Finds other takes of the same lines, lets you play each and swap it in.
-  - **Auto fight sounds.** Finds punches and hits in the footage and places punch, whoosh or hit sounds on them, each a little different.
-  - **Separate audio that stays put.** A phone or mic recording synced to the video can replace the camera sound, at the camera's loudness, and its pieces stay lined up when you trim or move shots.
-  - **Even out voices.** Sets every shot and recording so the talking is at the same loudness.
-  - **Music that follows the cut.** Joins a song split at shot edges back into one cue that fades in and out and dips under the talking.
-  - **Cinematic look.** Wide-screen bars, film grain, a little sharpening, and matching color for every shot of the same scene (teal and orange, warm, cold or bleach).
-  - **Phone call kit.** Phone voice on a shot, and a side-by-side split screen for both callers.
-  - **Fade to black and scene cards.** Adds a black break between scenes with a "Later that night" style card, and smooths black gaps into fades.
-  - **End credits.** Rolling credits on black after the last shot, every word editable like any Show kit graphic.
-- Everything can be undone with Ctrl+Z.
+- **Team folder setup is one click now.** 👥 Team (and the Team card on the Projects tab) shows Google Drive, OneDrive and Dropbox buttons. Press the one your team uses and Munke Business makes a **Munke Team** folder there and uses it.
+- If that app isn't on your PC yet, it says so and links to the download (for Google Drive that's Google Drive for desktop), then you press the button again.
+- After you pick, it shows how to share the Munke Team folder with your team and how they add it on their side.
+- Any other folder (a network drive, a USB drive) still works under "Use a different folder".
+- Includes everything in 2.19.1 (Film tab).
