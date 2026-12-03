@@ -1,8 +1,6 @@
-2.18.39: A roomier editor
+2.18.40: Markers, full-screen preview and sound meters
 
-- **Bigger picture.** The header and project bar are thinner, the controls under the picture sit on one row, and the timeline starts a little shorter. On a 1920×1080 screen the picture grows from 740×416 to 880×495; on a 1366×768 laptop from 386×217 to 484×272. Drag the border to give the timeline more room; it's remembered.
-- **Fold the right panel.** The ⟩ at the end of the panel's tabs folds it to a thin strip of tab names; click any name to open it again. The panel is also a bit narrower to start with.
-- **One row of panel tabs.** Tabs that don't fit go under More instead of wrapping to a second line.
-- **One row of timeline buttons.** On narrower screens the length meter, zoom slider and Snap label shrink so the buttons never wrap.
-- **Empty rows are thin.** "Transitions: none", "Music: none yet" and the empty sound row are now slim lines (hover for the hint). They open up when you drag something in.
-- The other tabs (Branding, Library, Projects...) use more of a wide screen. While editing, the small header buttons show just their icons on smaller screens (hover for the name).
+- **Timeline markers.** Press Ctrl+M (or the new flag button on the timeline toolbar) to drop a marker at the playhead, for example "knock at the door" while you watch raw ghost-hunt footage. Click a marker to jump there, drag it to move it, double-click it to add a note or pick a color, right-click to remove it. Shift+↓ and Shift+↑ jump to the next and previous marker. Markers are saved with the project and go to DaVinci Resolve in the timeline export.
+- **Full-screen preview.** Press Ctrl+F, click ⛶ under the picture, or double-click the picture. The controls fade in at the bottom when you move the mouse there. Esc comes back.
+- **Sound meters.** A left/right level meter now sits beside the picture while it plays, with a peak line that holds for a moment. It turns red when the sound hits 0 dB and may distort.
+- The new keys can be changed under Keyboard shortcuts like the others. If you already use Ctrl+M, Ctrl+F or Shift+↑/↓ for something else, yours stay as they are.
