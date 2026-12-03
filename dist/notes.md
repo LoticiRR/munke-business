@@ -1,6 +1,6 @@
-2.18.34: Multicam fixes and a new Line up view
+2.18.35: Camera rows on the timeline, and minimize any row
 
-- **Fixed: removing a camera froze the preview.** Deleting a camera in the Multicam tab could stop the picture and the timeline while only the sound kept playing. Playback now carries on, the removed camera's shots go back to the main camera, and its hidden player is stopped so you never hear it. The live preview also can't freeze on one bad frame any more.
-- **New: 📐 Line up a camera.** Click a camera's picture in the Multicam tab (or its 📐 Line up button) to see it next to the main camera at the same moment. Slide **Starts rolling at** or nudge by 1 frame, 10 frames or 1 second until both pictures match, scrub the main clip to check other moments, and **Play both** to check it with the sound. Changes apply to the edit right away and undo in one step.
-- **Better sound matching for cameras that weren't sure.** 🔀 **Next sound match** jumps between the other places the sound matched, and 🔎 **Find it in all my clips** listens to every main clip and lines the camera up with the one it really belongs to.
-- While the edit is playing, clicking a camera's picture still switches to it.
+- **Camera rows under V1.** Click the **^** on V1 to open one row for each multicam camera. Each row shows where that camera was rolling against your shots, with its own pictures. Drag a row left or right to line the camera up: the shots on V1 never move. While you drag with the preview paused, the preview shows that camera so you can match it. Click **^** again to fold the rows away.
+- **Lock a camera.** 🔒 on a camera row stops it being dragged once it's lined up. Click it again to unlock.
+- **Minimize any row.** Click **−** on a video track, V1, Effects, Layers, FX, Transitions, Music or a sound track to fold it into a thin strip. Nothing on it changes, and the timeline panel shrinks so the live preview gets bigger. Click **+** to open it again. The app remembers which rows you folded.
+- The 📐 Line up panel from 2.18.34 is gone. Clicking a camera's picture in the Multicam tab now opens the camera rows and points at that camera. 🔀 (next sound match) and 🔎 (find it in all my clips) are on each camera in the Multicam tab.
