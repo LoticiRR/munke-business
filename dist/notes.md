@@ -1,7 +1,5 @@
-2.19.2: Pick Google Drive in one click
+2.19.3: Typing in the team folder boxes works again
 
-- **Team folder setup is one click now.** 👥 Team (and the Team card on the Projects tab) shows Google Drive, OneDrive and Dropbox buttons. Press the one your team uses and Munke Business makes a **Munke Team** folder there and uses it.
-- If that app isn't on your PC yet, it says so and links to the download (for Google Drive that's Google Drive for desktop), then you press the button again.
-- After you pick, it shows how to share the Munke Team folder with your team and how they add it on their side.
-- Any other folder (a network drive, a USB drive) still works under "Use a different folder".
-- Includes everything in 2.19.1 (Film tab).
+- **Fixed: your name and the team folder path got wiped while you typed.** The Projects tab refreshes every few seconds, and it was redrawing the "Edit with your team" card each time, so whatever you were typing (and the folder name) disappeared. Now it leaves the card alone while you're typing in it, have "Use a different folder" open, or are reading the share steps.
+- The browser's "Saved info" pop-up no longer covers those boxes (or the folder box in Move / share).
+- Includes everything in 2.19.2 (one-click Google Drive) and 2.19.1 (Film tab).
