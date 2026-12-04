@@ -1,5 +1,5 @@
-## Munke Business 2.19.13
+## Munke Business 2.19.14
 
-- Exported sound no longer ends up seconds behind the picture. On newer ffmpeg (9.1) the black gap card made ffmpeg rebuild the video partway through and drop about 2 seconds of picture, which also pushed the news broadcast into the next scene. Every shot now carries the same color tags and the export never rebuilds mid-video. Tested on a Windows PC with ffmpeg 9.1: sound and picture line up within one frame.
-- Placed sounds (like the news intro sound) export at the same level you hear in the preview. The preview now also follows the Sound effects fader in the mixer, so if a sound is too quiet, raise that fader.
-- Shots kept from older versions are made again once so the fix applies.
+- **Graphics on top of the video move smoothly in exports.** Every third frame of an overlay was shown twice and the next one skipped, so things like the News broadcast ticker stuttered (stop, jump, stop). The export now times every frame exactly, and the ticker moves the same distance every frame.
+- **Show kit graphics are sharp in 1080p exports.** Full-screen graphics were drawn at 1280x720, heavily compressed, and then stretched up, which made text look blocky. They're now drawn at full 1080p with much better quality. Graphics already in your edits are redrawn once on your next export.
+- **The ticker moves at your edit's frame rate.** If your style's Frame rate is 30 or 60, the ticker is drawn at that rate too, so it glides even more smoothly.
