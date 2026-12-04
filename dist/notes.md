@@ -1,5 +1,10 @@
-## Munke Business 2.19.14
+## Munke Business 2.19.15
 
-- **Graphics on top of the video move smoothly in exports.** Every third frame of an overlay was shown twice and the next one skipped, so things like the News broadcast ticker stuttered (stop, jump, stop). The export now times every frame exactly, and the ticker moves the same distance every frame.
-- **Show kit graphics are sharp in 1080p exports.** Full-screen graphics were drawn at 1280x720, heavily compressed, and then stretched up, which made text look blocky. They're now drawn at full 1080p with much better quality. Graphics already in your edits are redrawn once on your next export.
-- **The ticker moves at your edit's frame rate.** If your style's Frame rate is 30 or 60, the ticker is drawn at that rate too, so it glides even more smoothly.
+Found with a full export test sweep (12 test edits covering mixed frame rates, phone footage, black gap cards, V1 position and size, overlays with sound, flashbacks, the Previously on recap, the news intro, transitions, multicam, effects, the mixer and vertical Shorts), rendered on ffmpeg 6 and ffmpeg 9.
+
+- Sound no longer creeps ahead of the picture after black gap cards on newer ffmpeg (9.x). Each black card lost a little sound, and in a 4-minute test edit the sound ended up 0.3 s early. Now within a frame for the whole video.
+- Slow motion keeps its sound with the picture. Half speed was about 20 ms early, quarter speed about 50 ms and 0.1x about 130 ms.
+- Speed ramps keep their sound in sync to the end of the ramp (was up to 40 ms off).
+- Motion blur no longer puts the picture a frame behind its sound.
+- The Blood red pad and the VHS look export the way the preview shows them (they came out much darker), and the glitch preview now shows the same punchier contrast as the export.
+- Shots kept from older versions are made again once so the fixes apply.
