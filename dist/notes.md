@@ -1,10 +1,10 @@
-## Munke Business 2.19.8
+## Munke Business 2.19.9
 
-**V1 clips now adjust like the other video tracks.** Click a shot on V1 and the Shot panel has a new **Position and size** section with the same controls as a V2 overlay:
+**Zooming the timeline now zooms in on the playhead.** Every way you zoom keeps the yellow playhead in the same spot on screen, so the moment you're on stays right where you're looking instead of sliding off the edge:
 
-- Left / right, Up / down, Size, Grow / shrink, Rotate and Opacity, each with ◆ keyframes (move the preview to a time, change the value, and it animates between keys).
-- Comes in / Goes out (Fade, Pop, Slide, Rise, Drop) and Shape (Rectangle, Circle, Half), plus Facecam corner, Picture-in-picture and Full frame buttons. Full frame puts the shot back the way it was.
-- Drag the picture in the live preview to move it. Shows in the live preview and the render. Shift-click several shots to change them together.
-- Trims, cuts, speed, effects, multicam and everything else on V1 work as before.
+- The 🔍 zoom in / zoom out buttons and the zoom slider
+- The + and − keys (or whatever you set them to in Shortcuts)
+- Fit the whole edit
+- New: **Ctrl + mouse wheel** over the timeline zooms it, and so does a two-finger **pinch** on a laptop trackpad
 
-**Videos on V2 and up play their own sound.** New video overlays have their sound on, and you now hear it in the live preview as well as the render. The overlay's panel has a 🔊 Play its sound switch with a level slider (−3 / +3 / 0), and video tracks have M (mute) and S (solo) on their track header.
+If the playhead was scrolled out of sight when you zoom, the timeline jumps so it lands in the middle.
