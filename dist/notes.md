@@ -1,5 +1,5 @@
-## Munke Business 2.19.12
+## Munke Business 2.19.13
 
-**Exports keep the sound in sync with the picture.** On long edits with many shots the sound could slowly slide ahead of the picture by up to about a tenth of a second, then jump back and slide again. Each shot's sound and picture are now joined by their exact frame and sample counts, so the sound stays in sync for the whole video. A shot's picture also now starts from the exact cut point, so footage at a different frame rate from the edit (30 fps phone video on a 24 fps film) no longer runs slightly ahead of its sound.
-
-**"Match the color grade" is off by default.** This style setting pushed footage toward the style's look in the export only, which made dark phone footage come out far too saturated and bright. It's now off for new styles and switched off once in existing styles. If you turn it back on in the style settings, it stays on. It's also much gentler now, and the live preview shows it, so the export matches what you see while editing.
+- Exported sound no longer ends up seconds behind the picture. On newer ffmpeg (9.1) the black gap card made ffmpeg rebuild the video partway through and drop about 2 seconds of picture, which also pushed the news broadcast into the next scene. Every shot now carries the same color tags and the export never rebuilds mid-video. Tested on a Windows PC with ffmpeg 9.1: sound and picture line up within one frame.
+- Placed sounds (like the news intro sound) export at the same level you hear in the preview. The preview now also follows the Sound effects fader in the mixer, so if a sound is too quiet, raise that fader.
+- Shots kept from older versions are made again once so the fix applies.
