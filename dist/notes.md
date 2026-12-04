@@ -1,7 +1,10 @@
-## Munke Business 2.19.7
+## Munke Business 2.19.8
 
-Two new short-film tools in the 🎬 Film tab:
+**V1 clips now adjust like the other video tracks.** Click a shot on V1 and the Shot panel has a new **Position and size** section with the same controls as a V2 overlay:
 
-- **🕰 Flashback** (section 9): pick the shots on the timeline (Shift-click for several), or go from the playhead for a few seconds, and press "Make it a flashback". Pick a look (Dreamy, Faded, Black & white, Old photo or VHS tape) and how strong it is, how it goes in and comes out (white flash, dissolve, blur or a plain cut), optional words like "Earlier that day", a shimmer sound going in and a swoosh coming out, and an optional echo on the voices. It shows in the live preview and the render, the shots get an old-photo tint and a 🕰 badge on the timeline, and the look stays on those shots when you trim or move them. Each flashback is listed with Go, change its look, and Take it off.
-- **⏪ "Previously on…"** (section 10): for a part 2. Pick part 1 (any other project) and the length. It picks the lines that hit hardest in part 1, spread over its story, always ending on where part 1 left off, and puts them at the start with a "Previously on …" card, a whoosh between moments, a hit going into a "Part 2" card, then your edit. Optional recap look. "Other moments" picks different lines; "Take it out" removes it. Every moment is a normal shot you can trim, drag or delete.
-- New built-in sound: Flashback shimmer (Moves group).
+- Left / right, Up / down, Size, Grow / shrink, Rotate and Opacity, each with ◆ keyframes (move the preview to a time, change the value, and it animates between keys).
+- Comes in / Goes out (Fade, Pop, Slide, Rise, Drop) and Shape (Rectangle, Circle, Half), plus Facecam corner, Picture-in-picture and Full frame buttons. Full frame puts the shot back the way it was.
+- Drag the picture in the live preview to move it. Shows in the live preview and the render. Shift-click several shots to change them together.
+- Trims, cuts, speed, effects, multicam and everything else on V1 work as before.
+
+**Videos on V2 and up play their own sound.** New video overlays have their sound on, and you now hear it in the live preview as well as the render. The overlay's panel has a 🔊 Play its sound switch with a level slider (−3 / +3 / 0), and video tracks have M (mute) and S (solo) on their track header.
