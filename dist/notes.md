@@ -1,10 +1,10 @@
-## Munke Business 2.19.18
+## Munke Business 2.19.19
 
-- **✂️ AI clipper: turn one long video into standalone Shorts.** On the Edit tab, under Make a plan. Pick your style and the long video, choose how many clips (3-10) and how long (15 s to 3 min), and press **Find clips**.
-  - **Claude picks the clips.** It reads everything that's said, like an editor would, and finds the moments that work on their own: a story, a joke and the laugh, a scare and the reaction, an argument and how it lands. Only the words and their times are sent, never your video.
-  - Every clip **starts and ends on whole sentences**, so nobody is cut off. When the clip's best line comes later, it **opens on a 2-3 second teaser** of that line, then plays from the start.
-  - Each clip gets a **score (0-100)**, a **title**, a **one-line reason** and a **hook caption**, listed best first.
-  - Each clip becomes its **own vertical project**: captions on, the hook caption as a big title for the first seconds, dead air trimmed by your style, and the **frame follows the main face**.
-  - Tick the ones you want and press **Render selected**, or **Open** one to trim it, change the hook and Post it.
-  - Optional: tell it what to look for ("the scariest moments", "funny banter").
-  - No internet, or **Let Claude pick** switched off: the app's own picker chooses from the sound and the words on your PC, so you always get clips.
+**Design pass: the editor looks and feels more like a pro editing app.** Nothing moved or stopped working; it's the same buttons and keys, cleaner.
+
+- **New transport under the picture.** A big timecode on the left, round Play/Pause with previous/next shot buttons in the middle, and Pads, Fun, full screen and Scopes as quiet icons on the right.
+- **Inspector sliders on one line**, like Resolve: name, slider, keyframe ◆ and value in one row. Position and size, Color and every other slider section now fit in about half the height.
+- **Clip names on timeline shots**, on a dark band at the top of each shot (hidden on very short shots), plus a tick every second on the ruler.
+- **Calmer colors.** Orange is saved for the main button, what's selected and the playhead: the Clip volume box and the section shortcuts in the Shot tab lost their orange outlines.
+- **Quieter header.** Tour, Quick start, About and Phone are now small icons (hover shows what they are). Feedback and Ask Claude keep their words.
+- The right panel no longer runs off its right edge on small (1280 px) screens.
